@@ -2031,7 +2031,7 @@ tbody tr:hover td:first-child {
 }
 
 #searchBox input {
-    height: 36px;
+    height: 32px;
     font-size: 13px;
     color-scheme: dark;
 }
