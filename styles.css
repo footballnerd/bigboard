@@ -763,6 +763,7 @@ h1.widget-header {
 .field {
 
   position: relative;
+  width: 280px;
 
 }
 
@@ -2003,8 +2004,42 @@ tbody tr:hover td:first-child {
     outline-offset: 4px;
 }
 
+/* Ranking tabs and search share the first row on desktop. */
+.board-panel > .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+    grid-template-areas:
+        "tabs search"
+        "navigation navigation";
+    align-items: center;
+}
+
+.controls > .ranking-tabs {
+    grid-area: tabs;
+}
+
+.controls > #ranksByPosition,
+.controls > #ranksBySchool {
+    grid-area: navigation;
+    min-width: 0;
+}
+
+.controls > #searchBox {
+    grid-area: search;
+    width: 100%;
+    min-width: 0;
+    justify-self: end;
+}
+
+#searchBox input {
+    height: 36px;
+    font-size: 13px;
+    color-scheme: dark;
+}
+
 #ranksByPosition[hidden],
-#ranksBySchool[hidden] {
+#ranksBySchool[hidden],
+#boardBody > .player-row[hidden],
+#mobileList > .player-row[hidden] {
     display: none !important;
 }
 
@@ -2026,6 +2061,19 @@ tbody tr:hover td:first-child {
 @media (max-width: 760px) {
     .ranking-tabs {
         gap: 20px;
+    }
+
+    .board-panel > .controls {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "tabs"
+            "navigation"
+            "search";
+    }
+
+    #searchBox input {
+        height: 42px;
+        font-size: 16px;
     }
 
     #schoolSelector {

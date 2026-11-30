@@ -120,25 +120,63 @@ async function tableTooltips(){
     });
 }
 
-async function controlsToggle(){
-    const rankingTabs = document.querySelectorAll(".ranking-tab");
-    const ranksByPosition = document.getElementById("ranksByPosition");
-    const ranksBySchool = document.getElementById("ranksBySchool");
+// ===================================
+// Ranking navigation
+// ===================================
+function controlsToggle() {
+    const rankingTabs = document.querySelectorAll('.ranking-tab');
+    const ranksByPosition = document.getElementById('ranksByPosition');
+    const ranksBySchool = document.getElementById('ranksBySchool');
+
+    function setActiveControl(mode) {
+        rankingTabs.forEach(tab => {
+            const active = tab.dataset.mode === mode;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-pressed', String(active));
+        });
+
+        if (ranksByPosition) ranksByPosition.hidden = mode !== 'position';
+        if (ranksBySchool) ranksBySchool.hidden = mode !== 'school';
+    }
 
     rankingTabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            const mode = tab.dataset.mode;
-
-            rankingTabs.forEach(item => {
-                const active = item === tab;
-                item.classList.toggle("active", active);
-                item.setAttribute("aria-pressed", String(active));
-            });
-
-            ranksByPosition.hidden = mode !== "position";
-            ranksBySchool.hidden = mode !== "school";
-        });
+        tab.addEventListener('click', () => setActiveControl(tab.dataset.mode));
     });
+
+    // Match the navigation mode to the current page, including direct visits.
+    const mode = window.location.pathname.startsWith('/schools/')
+        ? 'school'
+        : 'position';
+    setActiveControl(mode);
+}
+
+// ===================================
+// Independent player search
+// ===================================
+function controlsSearch() {
+    const searchInput = document.querySelector('#searchBox input');
+    if (!searchInput) return;
+
+    function filterRows() {
+        const query = searchInput.value.trim().toLowerCase();
+        const terms = query ? query.split(/\s+/) : [];
+
+        document.querySelectorAll('#boardBody > .player-row, #mobileList > .player-row').forEach(row => {
+            const searchable = [
+                row.dataset.player,
+                row.dataset.school,
+                row.dataset.position,
+                row.querySelector('.tag')?.textContent
+            ].filter(Boolean).join(' ').toLowerCase();
+
+            row.hidden = !terms.every(term => searchable.includes(term));
+        });
+    }
+
+    searchInput.addEventListener('input', filterRows);
+    // Keep results synchronized if the browser restores a search value.
+    window.addEventListener('pageshow', filterRows);
+    filterRows();
 }
 
 function controlsSchoolSelector() {
@@ -157,6 +195,7 @@ function controlsSchoolSelector() {
 // Initialize
 // ===================================
 controlsToggle();
+controlsSearch();
 controlsSchoolSelector();
 playerLinks();
 tableTooltips();
