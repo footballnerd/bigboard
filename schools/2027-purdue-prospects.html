@@ -50,9 +50,9 @@
 
 <link rel="canonical" href="https://bigboard.cc/schools/2027-purdue-prospects"></head>
 
-<body>
+<body class="home-page">
 
-	<header class="topbar">
+	<header class="topbar topbar-home">
 		<div class="site-shell topbar-inner">
 			<a class="brand" href="/" aria-label="BigBoard.cc home">
 				<div class="brand-mark">
@@ -63,17 +63,30 @@
 				<span>2027 Consensus Big Board</span>
 				</div>
 			</a>
-			<nav class="socials" aria-label="Socials">
-				<a href="https://discord.gg/gHrj8smANQ"><img src="/img/logo_discord.png"></a>
-				<a href="https://bsky.app/profile/bigboard.bsky.social"><img src="/img/logo_bs.png"></a>
-				<a href="https://x.com/BIGBOARDdotCC"><img src="/img/logo_x.png"></a>
-			</nav>
+            <div class="toolbar-modules" role="group" aria-label="Ranking summary and links">
+                <div class="toolbar-tile toolbar-stat"><strong id="statPlayers">2</strong><span>Prospects</span></div>
+                <div class="toolbar-tile toolbar-stat"><strong id="statBoards">209</strong><span>Boards</span></div>
+                <div class="toolbar-tile toolbar-stat"><strong id="statUpdated"><time datetime="2026-12-07">Dec 7</time></strong><span>Updated</span></div>
+                <button type="button" class="toolbar-tile toolbar-action" id="sourcesButton">Sources</button>
+                <a class="toolbar-tile toolbar-charity" href="https://fantasycares.org/"><span>We support</span><strong>Fantasy Cares</strong></a>
+                <nav class="toolbar-socials" aria-label="Community links">
+                    <a class="toolbar-tile toolbar-social" href="https://bsky.app/profile/bigboard.bsky.social" aria-label="Bluesky" title="Bluesky">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-8.034C2.566.869 1.561 1.197.902 1.499.139 1.849 0 3.018 0 3.705c0 .689.377 5.65.623 6.479.815 2.74 3.713 3.667 6.383 3.37-3.912.58-7.387 2.002-2.83 7.08 5.012 5.19 6.869-1.113 7.824-4.309.955 3.196 2.812 9.499 7.824 4.309 4.557-5.078 1.082-6.5-2.83-7.08 2.67.297 5.568-.63 6.383-3.37.246-.828.623-5.79.623-6.479 0-.687-.139-1.856-.902-2.206-.659-.302-1.664-.63-4.3 1.267C16.046 4.747 13.087 8.686 12 10.8Z"></path></svg>
+                    </a>
+                    <a class="toolbar-tile toolbar-social" href="https://x.com/BIGBOARDdotCC" aria-label="X" title="X">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z"></path></svg>
+                    </a>
+                    <a class="toolbar-tile toolbar-social" href="https://discord.gg/gHrj8smANQ" aria-label="Discord" title="Discord">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.864-.61 1.248a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.619-1.248.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.027C.533 9.046-.319 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 6.01 3.038.078.078 0 0 0 .084-.028 14.16 14.16 0 0 0 1.229-1.998.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.877-.896.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.29a.074.074 0 0 1 .078-.01c3.938 1.798 8.2 1.798 12.092 0a.074.074 0 0 1 .079.009c.12.098.246.197.373.291a.077.077 0 0 1-.006.128c-.6.35-1.229.65-1.878.895a.077.077 0 0 0-.041.107c.36.697.773 1.364 1.228 1.997a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.019-3.038.077.077 0 0 0 .031-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 0 0-.031-.028zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.212 0 2.176 1.095 2.157 2.419 0 1.334-.955 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.212 0 2.176 1.095 2.157 2.419 0 1.334-.945 2.419-2.157 2.419z"></path></svg>
+                    </a>
+                </nav>
+            </div>
 		</div>
   	</header>
 
 	<main id="top">
 
-		<section class="hero section">
+		<section class="hero section home-hero">
 		<div class="site-shell hero-grid">
 			<div>
             <h1 id="heroText">2027 Purdue NFL Draft Prospects</h1>
@@ -82,24 +95,12 @@
 
 			</div>
 
-			<aside class="hero-card" aria-label="BigBoard brand preview">
-
-			<div class="quick-stats-3">
-				<div class="stat"><strong id="statPlayers">2</strong><span>Prospects</span></div>
-				<div class="stat"><strong id="statBoards">206</strong><span>Boards</span></div>
-				<div class="stat"><strong id="statUpdated"><time datetime="2026-12-07">Dec 7</time></strong><span>Updated</span></div>
-			</div>
-			</aside>
+			
 		</div>
 		</section>
 
-		<section class="section" id="board">
+		<section class="section" id="board" aria-label="2027 NFL Draft player rankings">
 		<div class="site-shell">
-			<div class="section-head">
-                <div class="eyebrow"><span class="eyebrow-dot"></span> 2027 Purdue NFL Draft Prospects</div>
-                <div class="support-line-desktop"><span class="eyebrow-dot"></span>We support <a href="https://fantasycares.org/">Fantasy Cares</a></div>
-			</div>
-
 			<div class="board-panel">
 			<div class="controls" aria-label="Board filters">
                 <div class="ranking-tabs">
@@ -2270,4 +2271,4 @@
 	<script type="module" src="/main.js"></script>
 
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5f4bc948de1bfa4',t:'MTc5NTQ4NDc1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5f4bc948de1bfa4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;bb939d9af81e4af1b423e3e523e54290&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
-&gt;</body></html>
+</body></html>

@@ -7,17 +7,7 @@ async function playerLinks(){
         if (!row) return;
         e.preventDefault();
         // Create widget
-        const widget = document.createElement('div');
-        widget.classList.add('player-widget-container');
-        widget.innerHTML = `
-            <div class="player-widget-box">
-                <div class="player-widget-close"></div>
-                <div class="player-widget-content" id="widgetContent">
-                    <div class="loading-small"><img src="/img/loading.gif"></div>
-                </div>
-            </div>
-            `;
-        document.body.appendChild(widget);
+        await createWidget();
         // Fetch player data
         const player = row.dataset.player;
         const url = `/players/${player.replace(/ /g,'-').replace(/'/g,'').toLowerCase()}.html`;
@@ -52,6 +42,20 @@ async function playerLinks(){
         });
     });
 };
+
+async function createWidget(){
+    const widget = document.createElement('div');
+    widget.classList.add('player-widget-container');
+    widget.innerHTML = `
+        <div class="player-widget-box">
+            <div class="player-widget-close"></div>
+            <div class="player-widget-content" id="widgetContent">
+                <div class="loading-small"><img src="/img/loading.gif"></div>
+            </div>
+        </div>
+        `;
+    document.body.appendChild(widget);
+}
 
 async function tableTooltips(){
     document.addEventListener('DOMContentLoaded', () => {
@@ -191,6 +195,15 @@ function controlsSchoolSelector() {
     });
 }
 
+function sourcesButton(){
+    const button = document.querySelector('#sourcesButton');
+    button.addEventListener('click', async() => {
+        await createWidget();
+
+        
+    });
+}
+
 // ===================================
 // Initialize
 // ===================================
@@ -199,3 +212,4 @@ controlsSearch();
 controlsSchoolSelector();
 playerLinks();
 tableTooltips();
+sourcesButton();
