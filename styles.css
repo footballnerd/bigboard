@@ -1022,131 +1022,82 @@ tbody tr:hover td:first-child {
 }
 
 /* ---------- 9. POSITION COLORS ---------- */
-
 .pos-qb {
-
-  color: #ff7a73;
-
-  background: rgba(255, 59, 48, .07);
-
-  border-color: rgba(255, 59, 48, .32);
-
+  color: #ff6b6b;
+  background: rgba(255, 75, 75, .09);
+  border-color: rgba(255, 75, 75, .38);
 }
 
 .pos-wr {
-
-  color: #75baff;
-
-  background: rgba(0, 122, 255, .07);
-
-  border-color: rgba(0, 122, 255, .30);
-
+  color: #5aa9ff;
+  background: rgba(50, 140, 255, .09);
+  border-color: rgba(50, 140, 255, .38);
 }
 
 .pos-rb {
-
-  color: #80d79a;
-
-  background: rgba(52, 199, 89, .07);
-
-  border-color: rgba(52, 199, 89, .30);
-
+  color: #61d095;
+  background: rgba(45, 190, 110, .09);
+  border-color: rgba(45, 190, 110, .38);
 }
 
 .pos-te {
-
-  color: #d09af0;
-
-  background: rgba(175, 82, 222, .07);
-
-  border-color: rgba(175, 82, 222, .30);
-
+  color: #bd7cff;
+  background: rgba(160, 75, 235, .09);
+  border-color: rgba(160, 75, 235, .38);
 }
 
 .pos-fb {
-
-  color: #c99e7c;
-
-  background: rgba(161, 106, 64, .07);
-
-  border-color: rgba(161, 106, 64, .30);
-
+  color: #ff9f43;
+  background: rgba(245, 130, 25, .09);
+  border-color: rgba(245, 130, 25, .38);
 }
 
 .pos-ol {
-
-  color: #eab25e;
-
-  background: rgba(255, 149, 0, .07);
-
-  border-color: rgba(255, 149, 0, .30);
-
+  color: #39c6b8;
+  background: rgba(25, 175, 160, .09);
+  border-color: rgba(25, 175, 160, .38);
 }
 
 .pos-ed {
-
-  color: #f07a96;
-
-  background: rgba(220, 20, 60, .07);
-
-  border-color: rgba(220, 20, 60, .30);
-
+  color: #f06292;
+  background: rgba(225, 55, 115, .09);
+  border-color: rgba(225, 55, 115, .38);
 }
 
 .pos-dt {
-  color: #e1d477;
-  background: rgba(210, 190, 55, .07);
-  border-color: rgba(210, 190, 55, .30);
+  color: #c68642;
+  background: rgba(165, 100, 35, .09);
+  border-color: rgba(165, 100, 35, .38);
 }
 
 .pos-lb {
-
-  color: #86d994;
-
-  background: rgba(50, 215, 75, .07);
-
-  border-color: rgba(50, 215, 75, .30);
-
+  color: #a8d94e;
+  background: rgba(130, 185, 35, .09);
+  border-color: rgba(130, 185, 35, .38);
 }
 
 .pos-cb {
-
-  color: #8ed9f4;
-
-  background: rgba(90, 200, 250, .07);
-
-  border-color: rgba(90, 200, 250, .30);
-
+  color: #49cbe8;
+  background: rgba(25, 170, 205, .09);
+  border-color: rgba(25, 170, 205, .38);
 }
 
 .pos-s {
-
-  color: #aaa8f4;
-
-  background: rgba(88, 86, 214, .07);
-
-  border-color: rgba(88, 86, 214, .30);
-
+  color: #8185ff;
+  background: rgba(85, 85, 230, .09);
+  border-color: rgba(85, 85, 230, .38);
 }
 
 .pos-k {
-
-  color: #ec88a0;
-
-  background: rgba(255, 45, 85, .07);
-
-  border-color: rgba(255, 45, 85, .30);
-
+  color: #ff75c8;
+  background: rgba(225, 65, 165, .09);
+  border-color: rgba(225, 65, 165, .38);
 }
 
 .pos-p {
-
-  color: #81d5df;
-
-  background: rgba(48, 176, 199, .07);
-
-  border-color: rgba(48, 176, 199, .30);
-
+  color: #8bd66f;
+  background: rgba(85, 175, 55, .09);
+  border-color: rgba(85, 175, 55, .38);
 }
 
 .trend-up {
