@@ -252,7 +252,7 @@ function playerSharing() {
             const trend = data.shareTrend === '' ? 'Unavailable'
                 : Number(data.shareTrend) < 0 ? `▲ ${Math.abs(Number(data.shareTrend))}`
                 : Number(data.shareTrend) > 0 ? `▼ ${Number(data.shareTrend)}` : '—';
-            const post = `${data.shareName} | ${data.shareSchool} | ${data.sharePosition}\n2027 NFL Draft Consensus\nOverall: #${data.shareRank}\nPosition: ${data.sharePosition}${data.sharePosRank}\n14-day trend: ${trend}`;
+            const post = `🏈 ${data.shareName} · ${data.shareSchool} · ${data.sharePosition}\n\n2027 NFL Draft Consensus\nOverall: #${data.shareRank}\nPosition: ${data.sharePosition}${data.sharePosRank}\n14-day trend: ${trend}\n`;
             menu.querySelectorAll('a[data-platform]').forEach(link => {
                 const platform = link.dataset.platform;
                 const sharedUrl = new URL(url);
@@ -330,11 +330,11 @@ function boardSharing() {
     menu.setAttribute('aria-label', 'Share rankings');
     const choices = [
         ['top', 'x', 'Share top-10 on X'],
-        ['risers', 'x', 'Share biggest risers on X'],
-        ['fallers', 'x', 'Share biggest fallers on X'],
+        ['risers', 'x', 'Share risers on X'],
+        ['fallers', 'x', 'Share fallers on X'],
         ['top', 'bluesky', 'Share top-10 on Bluesky'],
-        ['risers', 'bluesky', 'Share biggest risers on Bluesky'],
-        ['fallers', 'bluesky', 'Share biggest fallers on Bluesky']
+        ['risers', 'bluesky', 'Share risers on Bluesky'],
+        ['fallers', 'bluesky', 'Share fallers on Bluesky']
     ];
     const platformIcons = {
         x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.7L18.9 2zm-1.1 18h1.7L7.4 3.9H5.5L17.8 20z"/></svg>`,
@@ -382,57 +382,96 @@ function boardSharing() {
 
     function pageScope() {
         const path = window.location.pathname;
+
         if (path.startsWith('/schools/')) {
             const school = Array.from(document.querySelectorAll('#schoolSelector option'))
                 .find(option => option.value === path);
+
             return school?.textContent.trim() || '';
         }
+
         if (path.startsWith('/positions/')) {
-            const position = Array.from(document.querySelectorAll('#ranksByPosition a[data-pos]'))
-                .find(link => link.getAttribute('href') === path);
-            return position?.textContent.trim() || '';
+            const match = path.match(/\/\d{4}-(.+)-rankings(?:\.html)?\/?$/i);
+            if (!match) return '';
+
+            const words = decodeURIComponent(match[1]).split('-');
+            const last = words.length - 1;
+
+            // Pluralize the final word.
+            if (/man$/i.test(words[last])) {
+                words[last] = words[last].replace(/man$/i, 'men');
+            } else if (/[^aeiou]y$/i.test(words[last])) {
+                words[last] = words[last].replace(/y$/i, 'ies');
+            } else if (/(s|x|z|ch|sh)$/i.test(words[last])) {
+                words[last] += 'es';
+            } else {
+                words[last] += 's';
+            }
+
+            return words
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ');
         }
-        return '';
+
+        return 'Overall';
     }
 
     function makePost(kind, platform) {
         let rows = currentRows();
         if (kind !== 'top') {
-            // Trend is current rank minus the rank 14 days ago.
             const inTop200 = row => {
                 if (!Number.isFinite(row.rank) || row.rank < 1 || !Number.isFinite(row.trend)) return false;
                 const previousRank = row.rank - row.trend;
                 return row.rank <= 200 || (previousRank >= 1 && previousRank <= 200);
             };
+
             rows = rows.filter(row => inTop200(row) &&
                 (kind === 'risers' ? row.trend < 0 : row.trend > 0));
-            rows.sort((a, b) => kind === 'risers' ? a.trend - b.trend : b.trend - a.trend);
+
+            rows.sort((a, b) => kind === 'risers'
+                ? a.trend - b.trend
+                : b.trend - a.trend);
         }
+
         rows = rows.slice(0, 10);
         if (!rows.length) return null;
 
-        const title = kind === 'top' ? 'Top 10' : kind === 'risers' ? 'Biggest risers' : 'Biggest fallers';
-        const scope = pageScope();
-        const heading = `2027 NFL Draft Consensus${scope ? ' · ' + scope : ''} — ${title}`;
-        // Share the current page, including its position or school path.
-        const url = 'https://bigboard.cc' + window.location.pathname;
+        const path = window.location.pathname;
+        const isSchool = path.startsWith('/schools/');
+        const isPosition = path.startsWith('/positions/');
+        const scope = pageScope() || 'Rankings'
+
+        const title = kind === 'top'
+            ? `🔴 Top-10 ${scope}`
+            : `🔴 Top-10 ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
+
+        const heading = `🏈 2027 NFL Draft\n\n${title}`;
+        const url = 'https://bigboard.cc' + path;
         const limit = platform === 'x' ? 280 : 300;
+
+        // Include positions only on the overall rankings page.
         const format = includePosition => rows.map((row, index) => {
-            const movement = kind === 'top' ? '' : ` (${kind === 'risers' ? '+' : '-'}${Math.abs(row.trend)})`;
-            return `${index + 1}. ${row.name}${includePosition && row.pos ? ' · ' + row.pos : ''}${movement}`;
+            const position = includePosition && row.pos ? ` · ${row.pos}` : '';
+            const movement = kind === 'top' ? ''
+                : ` (${kind === 'risers' ? '+' : '-'}${Math.abs(row.trend)})`;
+
+            return `${index + 1}. ${row.name}${position}${movement}`;
         }).join('\n');
-        const fits = body => postWeight(heading + '\n' + body + '\n') + 23 <= limit;
-        let body = format(true);
+
+        const fits = body =>
+            postWeight(`${heading}\n\n${body}\n\n`) + 23 <= limit;
+
+        let body = format(!isSchool && !isPosition);
+
+        // Preserve the numbered layout when the post exceeds the limit.
         if (!fits(body)) body = format(false);
-        if (!fits(body)) body = rows.map((row, index) => {
-            const movement = kind === 'top' ? '' : ` (${kind === 'risers' ? '+' : '-'}${Math.abs(row.trend)})`;
-            return `${index + 1}. ${row.name}${movement}`;
-        }).join(', ');
+
         while (!fits(body) && rows.length > 1) {
             rows.pop();
             body = format(false);
         }
-        return `${heading}\n${body}\n${url}`;
+
+        return `${heading}\n\n${body}\n\n${url}`;
     }
 
     function close(returnFocus = false) {
