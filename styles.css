@@ -2793,3 +2793,95 @@ tbody tr:hover td:first-child {
   .toolbar-tile { height: 44px; }
   .home-page .home-hero { display: none; }
 }
+
+
+/* Desktop prospect sharing */
+.share-heading, .share-cell { text-align: center; }
+.share-cell { white-space: nowrap; }
+.player-share-button {
+  border: 0px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: 600 .75rem/1 var(--sans);
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.player-share-button:hover, .player-share-button[aria-expanded="true"] {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.player-share-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 154px;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--panel-2);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.player-share-menu[hidden] { display: none; }
+.player-share-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: 600 .8rem/1.2 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.player-share-option svg { width: 17px; height: 17px; flex: none; }
+.player-share-option[data-platform="bluesky"] svg { color: #58a6ff; }
+.player-share-option:hover, .player-share-option:focus-visible {
+  background: var(--panel);
+}
+.player-share-button:focus-visible, .player-share-option:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.player-share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.player-share-button svg {
+  display: block;
+}
+
+/* Mobile share button sits below the position badge. */
+@media (max-width: 760px) {
+  .mobile-card {
+    position: relative;
+  }
+  .mobile-card .mobile-meta {
+    padding-right: 44px;
+  }
+  .mobile-card .mobile-share-button {
+    position: absolute;
+    right: 1px;
+    bottom: 2px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: manipulation;
+  }
+  .mobile-card .mobile-share-button svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+}
