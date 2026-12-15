@@ -2885,3 +2885,53 @@ tbody tr:hover td:first-child {
     flex: none;
   }
 }
+
+
+/* Share the current rankings */
+.board-share-button {
+  grid-area: share;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--red);
+  cursor: pointer;
+}
+.board-share-button:hover, .board-share-button[aria-expanded="true"] {
+  color: var(--text);
+}
+.board-share-button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+.board-panel > .controls {
+  grid-template-areas: "tabs search" "navigation share";
+}
+.board-share-menu a[aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+}
+@media (max-width: 760px) {
+  .board-panel > .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "tabs tabs" "navigation navigation" "search share";
+  }
+  .board-share-button { width: 44px; height: 44px; }
+}
+
+
+/* Social icons in the rankings share menu */
+.board-share-menu .player-share-option svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.board-share-menu .player-share-option[data-platform="bluesky"] svg {
+  color: #58a6ff;
+}

@@ -303,6 +303,185 @@ function playerSharing() {
     window.addEventListener('resize', () => closeMenu());
 }
 
+
+// Share the rankings currently displayed on this page.
+function boardSharing() {
+    const controls = document.querySelector('#board .controls');
+    if (!controls) return;
+
+    // Other ranking pages can use the same control without separate markup.
+    let button = controls.querySelector('.board-share-button');
+    if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'board-share-button';
+        button.title = 'Share rankings';
+        button.setAttribute('aria-label', 'Share rankings');
+        button.setAttribute('aria-expanded', 'false');
+        button.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="M8.7 10.5 15.3 6.5 M8.7 13.5 15.3 17.5"/></svg>`;
+        controls.appendChild(button);
+    }
+
+    const menu = document.createElement('div');
+    menu.className = 'player-share-menu board-share-menu';
+    menu.hidden = true;
+    menu.setAttribute('aria-label', 'Share rankings');
+    const choices = [
+        ['top', 'x', 'Share top-10 on X'],
+        ['risers', 'x', 'Share biggest risers on X'],
+        ['fallers', 'x', 'Share biggest fallers on X'],
+        ['top', 'bluesky', 'Share top-10 on Bluesky'],
+        ['risers', 'bluesky', 'Share biggest risers on Bluesky'],
+        ['fallers', 'bluesky', 'Share biggest fallers on Bluesky']
+    ];
+    const platformIcons = {
+        x: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.7L18.9 2zm-1.1 18h1.7L7.4 3.9H5.5L17.8 20z"/></svg>`,
+        bluesky: `<svg viewBox="0 0 600 530" aria-hidden="true"><path fill="currentColor" d="M135.7 44.1C202.2 93.9 273.5 194.8 300 249.6c26.5-54.8 97.8-155.7 164.3-205.5C512.3 8.2 590-19.6 590 69.1c0 17.7-10.2 148.4-16.2 169.7-20.8 74.1-96.6 93-164 81.5 117.8 20.1 147.8 86.4 83.1 152.7-122.9 126-176.6-31.6-190.4-71.9-2.5-7.4-3.7-10.8-2.5-7.9-1.2-2.9-0.1.5-2.6 7.9-13.8 40.3-67.5 197.9-190.4 71.9-64.7-66.3-34.7-132.6 83.1-152.7-67.4 11.5-143.2-7.4-164-81.5C20.2 217.5 10 86.8 10 69.1 10-19.6 87.7 8.2 135.7 44.1z"/></svg>`
+    };
+    choices.forEach(([kind, platform, label]) => {
+        const link = document.createElement('a');
+        link.className = 'player-share-option';
+        link.dataset.kind = kind;
+        link.dataset.platform = platform;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.innerHTML = platformIcons[platform];
+        const text = document.createElement('span');
+        text.textContent = label;
+        link.appendChild(text);
+        menu.appendChild(link);
+    });
+    document.body.appendChild(menu);
+
+    function visible(element) {
+        return !element.hidden && element.getClientRects().length > 0 &&
+            getComputedStyle(element).visibility !== 'hidden';
+    }
+
+    function currentRows() {
+        const mobile = Array.from(document.querySelectorAll('#mobileList > .player-row')).filter(visible);
+        const rows = mobile.length ? mobile :
+            Array.from(document.querySelectorAll('#boardBody > .player-row')).filter(visible);
+        return rows.map(row => {
+            const data = row.querySelector('.player-share-button')?.dataset;
+            if (!data || !data.shareName) return null;
+            const raw = data.shareTrend;
+            const trend = raw == null || raw.trim() === '' ? NaN : Number(raw);
+            const rank = Number(data.shareRank);
+            return { name: data.shareName, pos: data.sharePosition || '', rank, trend };
+        }).filter(Boolean);
+    }
+
+    // X weights URLs as 23 characters. Count other characters conservatively.
+    function postWeight(text) {
+        return Array.from(text).reduce((total, char) =>
+            total + (char.codePointAt(0) > 0x10ff ? 2 : 1), 0);
+    }
+
+    function pageScope() {
+        const path = window.location.pathname;
+        if (path.startsWith('/schools/')) {
+            const school = Array.from(document.querySelectorAll('#schoolSelector option'))
+                .find(option => option.value === path);
+            return school?.textContent.trim() || '';
+        }
+        if (path.startsWith('/positions/')) {
+            const position = Array.from(document.querySelectorAll('#ranksByPosition a[data-pos]'))
+                .find(link => link.getAttribute('href') === path);
+            return position?.textContent.trim() || '';
+        }
+        return '';
+    }
+
+    function makePost(kind, platform) {
+        let rows = currentRows();
+        if (kind !== 'top') {
+            // Trend is current rank minus the rank 14 days ago.
+            const inTop200 = row => {
+                if (!Number.isFinite(row.rank) || row.rank < 1 || !Number.isFinite(row.trend)) return false;
+                const previousRank = row.rank - row.trend;
+                return row.rank <= 200 || (previousRank >= 1 && previousRank <= 200);
+            };
+            rows = rows.filter(row => inTop200(row) &&
+                (kind === 'risers' ? row.trend < 0 : row.trend > 0));
+            rows.sort((a, b) => kind === 'risers' ? a.trend - b.trend : b.trend - a.trend);
+        }
+        rows = rows.slice(0, 10);
+        if (!rows.length) return null;
+
+        const title = kind === 'top' ? 'Top 10' : kind === 'risers' ? 'Biggest risers' : 'Biggest fallers';
+        const scope = pageScope();
+        const heading = `2027 NFL Draft Consensus${scope ? ' · ' + scope : ''} — ${title}`;
+        // Share the current page, including its position or school path.
+        const url = 'https://bigboard.cc' + window.location.pathname;
+        const limit = platform === 'x' ? 280 : 300;
+        const format = includePosition => rows.map((row, index) => {
+            const movement = kind === 'top' ? '' : ` (${kind === 'risers' ? '+' : '-'}${Math.abs(row.trend)})`;
+            return `${index + 1}. ${row.name}${includePosition && row.pos ? ' · ' + row.pos : ''}${movement}`;
+        }).join('\n');
+        const fits = body => postWeight(heading + '\n' + body + '\n') + 23 <= limit;
+        let body = format(true);
+        if (!fits(body)) body = format(false);
+        if (!fits(body)) body = rows.map((row, index) => {
+            const movement = kind === 'top' ? '' : ` (${kind === 'risers' ? '+' : '-'}${Math.abs(row.trend)})`;
+            return `${index + 1}. ${row.name}${movement}`;
+        }).join(', ');
+        while (!fits(body) && rows.length > 1) {
+            rows.pop();
+            body = format(false);
+        }
+        return `${heading}\n${body}\n${url}`;
+    }
+
+    function close(returnFocus = false) {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        if (returnFocus) button.focus();
+    }
+
+    button.addEventListener('click', () => {
+        if (!menu.hidden) { close(); return; }
+        menu.querySelectorAll('a').forEach(link => {
+            const platform = link.dataset.platform;
+            const post = makePost(link.dataset.kind, platform);
+            if (!post) {
+                link.removeAttribute('href');
+                link.setAttribute('aria-disabled', 'true');
+                return;
+            }
+            link.removeAttribute('aria-disabled');
+            const intent = new URL(platform === 'x'
+                ? 'https://twitter.com/intent/tweet' : 'https://bsky.app/intent/compose');
+            intent.searchParams.set('text', post);
+            link.href = intent.href;
+        });
+        menu.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        const rect = button.getBoundingClientRect();
+        menu.style.left = `${Math.max(8, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8))}px`;
+        menu.style.top = `${rect.bottom + menu.offsetHeight + 8 <= window.innerHeight
+            ? rect.bottom + 4 : Math.max(8, rect.top - menu.offsetHeight - 4)}px`;
+        menu.querySelector('a[href]')?.focus();
+    });
+    menu.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        if (!link.hasAttribute('href')) { event.preventDefault(); return; }
+        close(true);
+    });
+    document.addEventListener('click', event => {
+        if (!button.contains(event.target) && !menu.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') close(true);
+    });
+    window.addEventListener('scroll', () => close(), true);
+    window.addEventListener('resize', () => close());
+}
+
 // ===================================
 // Initialize
 // ===================================
@@ -313,3 +492,4 @@ playerLinks();
 tableTooltips();
 sourcesButton();
 playerSharing();
+boardSharing();
