@@ -2749,11 +2749,11 @@ tbody tr:hover td:first-child {
   white-space: nowrap;
 }
 .toolbar-stat strong { font: 700 .94rem/1.1 var(--mono); font-variant-numeric: tabular-nums; }
-.toolbar-stat span, .toolbar-charity > span { color: var(--muted); font-size: .65rem; font-weight: 400; }
-.toolbar-charity strong { font-size: .74rem; font-weight: 600; }
+.toolbar-stat span, .toolbar-link > span { color: var(--muted); font-size: .65rem; font-weight: 400; }
+.toolbar-link strong { font-size: .74rem; font-weight: 600; }
 .toolbar-action { flex-direction: row; gap: 6px; cursor: pointer; appearance: none; }
-.toolbar-charity { cursor: pointer; }
-.toolbar-action:hover, .toolbar-charity:hover, .toolbar-social:hover { background: var(--panel-2); border-color: var(--border-strong); }
+.toolbar-link { cursor: pointer; }
+.toolbar-action:hover, .toolbar-link:hover, .toolbar-social:hover { background: var(--panel-2); border-color: var(--border-strong); }
 .toolbar-tile:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
 .toolbar-socials {
   display: grid;
