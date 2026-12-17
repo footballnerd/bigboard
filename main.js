@@ -439,8 +439,8 @@ function boardSharing() {
         const scope = pageScope() || 'Rankings'
 
         const title = kind === 'top'
-            ? `🔴 Top-100 ${scope}`
-            : `🔴 Top-100 ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
+            ? `🔴 Top ${scope}`
+            : `🔴 Top ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
 
         const heading = `🏈 2027 NFL Draft\n\n${title}`;
         const url = 'https://bigboard.cc' + path;
