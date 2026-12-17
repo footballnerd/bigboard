@@ -430,7 +430,7 @@ h1.widget-header {
 
 .button {
 
-  min-height: 42px;
+  min-height: 41px;
 
   display: inline-flex;
 
@@ -1022,82 +1022,83 @@ tbody tr:hover td:first-child {
 }
 
 /* ---------- 9. POSITION COLORS ---------- */
+
+.pos-fan {
+  color: #ffe178;
+  background: rgba(255, 225, 120, .10);
+  border-color: rgba(255, 225, 120, .40);
+}
+
 .pos-qb {
-  color: #ff6b6b;
-  background: rgba(255, 75, 75, .09);
-  border-color: rgba(255, 75, 75, .38);
+  color: #ff5a5a;
+  background: rgba(255, 90, 90, .10);
+  border-color: rgba(255, 90, 90, .40);
 }
 
 .pos-wr {
-  color: #5aa9ff;
-  background: rgba(50, 140, 255, .09);
-  border-color: rgba(50, 140, 255, .38);
+  color: #0096ff;
+  background: rgba(0, 150, 255, .10);
+  border-color: rgba(0, 150, 255, .40);
 }
 
 .pos-rb {
-  color: #61d095;
-  background: rgba(45, 190, 110, .09);
-  border-color: rgba(45, 190, 110, .38);
+  color: #00e100;
+  background: rgba(0, 225, 0, .10);
+  border-color: rgba(0, 225, 0, .40);
 }
 
 .pos-te {
-  color: #bd7cff;
-  background: rgba(160, 75, 235, .09);
-  border-color: rgba(160, 75, 235, .38);
-}
-
-.pos-fb {
-  color: #ff9f43;
-  background: rgba(245, 130, 25, .09);
-  border-color: rgba(245, 130, 25, .38);
+  color: #a578ff;
+  background: rgba(165, 120, 255, .10);
+  border-color: rgba(165, 120, 255, .40);
 }
 
 .pos-ol {
-  color: #39c6b8;
-  background: rgba(25, 175, 160, .09);
-  border-color: rgba(25, 175, 160, .38);
+  color: #00a569;
+  background: rgba(0, 165, 105, .10);
+  border-color: rgba(0, 165, 105, .40);
 }
 
 .pos-ed {
-  color: #f06292;
-  background: rgba(225, 55, 115, .09);
-  border-color: rgba(225, 55, 115, .38);
+  color: #ff4bd2;
+  background: rgba(255, 75, 210, .10);
+  border-color: rgba(255, 75, 210, .40);
 }
 
 .pos-dt {
-  color: #c68642;
-  background: rgba(165, 100, 35, .09);
-  border-color: rgba(165, 100, 35, .38);
+  color: #f0a51e;
+  background: rgba(240, 165, 30, .10);
+  border-color: rgba(240, 165, 30, .40);
 }
 
 .pos-lb {
-  color: #a8d94e;
-  background: rgba(130, 185, 35, .09);
-  border-color: rgba(130, 185, 35, .38);
+  color: #b4ff2d;
+  background: rgba(180, 255, 45, .10);
+  border-color: rgba(180, 255, 45, .40);
 }
 
 .pos-cb {
-  color: #49cbe8;
-  background: rgba(25, 170, 205, .09);
-  border-color: rgba(25, 170, 205, .38);
+  color: #1ef0ff;
+  background: rgba(30, 240, 255, .10);
+  border-color: rgba(30, 240, 255, .40);
 }
 
 .pos-s {
-  color: #8185ff;
-  background: rgba(85, 85, 230, .09);
-  border-color: rgba(85, 85, 230, .38);
+  color: #a5b4ff;
+  background: rgba(165, 180, 255, .10);
+  border-color: rgba(165, 180, 255, .40);
 }
 
 .pos-k {
-  color: #ff75c8;
-  background: rgba(225, 65, 165, .09);
-  border-color: rgba(225, 65, 165, .38);
+  color: #ffb4c3;
+  background: rgba(255, 180, 195, .10);
+  border-color: rgba(255, 180, 195, .40);
 }
 
 .pos-p {
-  color: #8bd66f;
-  background: rgba(85, 175, 55, .09);
-  border-color: rgba(85, 175, 55, .38);
+  color: #f0ffff;
+  background: rgba(240, 255, 255, .10);
+  border-color: rgba(240, 255, 255, .40);
 }
 
 .trend-up {
@@ -2780,7 +2781,7 @@ tbody tr:hover td:first-child {
   .home-page #board.section { padding-top: 14px; }
   .home-page #board .controls { gap: 8px; padding: 10px 12px; }
   .home-page #ranksByPosition { gap: 8px; }
-  .home-page #ranksByPosition .button { width: 36px; height: 36px; min-height: 36px; }
+  .home-page #ranksByPosition .button { width: 41px; height: 41px; min-height: 41px; }
 }
 @media (max-width: 980px) {
   .topbar-home .topbar-inner { grid-template-columns: minmax(0, 1fr); gap: 8px; }

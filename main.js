@@ -56,72 +56,69 @@ async function createWidget(){
         `;
     document.body.appendChild(widget);
 }
-
-async function tableTooltips(){
-    document.addEventListener('DOMContentLoaded', () => {
-        const tooltip = document.createElement('div');
-        tooltip.id = 'floating-header-tooltip';
-        tooltip.setAttribute('role', 'tooltip');
+// Replace your existing tableTooltips function and keep its existing call.
+async function tableTooltips() {
+    function init() {
+        if (document.getElementById("floating-header-tooltip")) return;
+        const tooltip = document.createElement("div");
+        tooltip.id = "floating-header-tooltip";
+        tooltip.setAttribute("role", "tooltip");
+        Object.assign(tooltip.style, {display: "none", pointerEvents: "none", position: "fixed"});
         document.body.appendChild(tooltip);
-
         let active = null;
 
         function positionTooltip() {
             if (!active) return;
-
             const rect = active.getBoundingClientRect();
             const width = tooltip.offsetWidth;
             const height = tooltip.offsetHeight;
             const margin = 12;
-
-            // Center on icon, but stay inside viewport
             const left = Math.max(margin, Math.min(
-                rect.left + rect.width / 2 - width / 2,
+                rect.left + (rect.width - width) / 2,
                 window.innerWidth - width - margin
             ));
-
-            // Prefer below; flip above if necessary
             let top = rect.bottom + 10;
             if (top + height > window.innerHeight - margin) {
                 top = rect.top - height - 10;
             }
-
-            tooltip.style.left = `${left}px`;
-            tooltip.style.top = `${Math.max(margin, top)}px`;
+            tooltip.style.left = left + "px";
+            tooltip.style.top = Math.max(margin, top) + "px";
         }
 
-        function showTooltip(element) {
+        function show(element) {
             active = element;
             tooltip.textContent = element.dataset.tooltip;
-            tooltip.style.display = 'block';
+            tooltip.style.display = "block";
             positionTooltip();
         }
 
-        function hideTooltip(element) {
+        function hide(element) {
             if (active !== element) return;
             active = null;
-            tooltip.style.display = 'none';
+            tooltip.style.display = "none";
         }
 
-        document.querySelectorAll('.header-help[data-tooltip]')
-            .forEach(element => {
-                element.addEventListener('mouseenter', () =>
-                    showTooltip(element));
-                element.addEventListener('mouseleave', () =>
-                    hideTooltip(element));
-                element.addEventListener('focus', () =>
-                    showTooltip(element));
-                element.addEventListener('blur', () =>
-                    hideTooltip(element));
-
-                // Avoid accidentally sorting the column
-                element.addEventListener('click', event =>
-                    event.stopPropagation());
-            });
-
-        window.addEventListener('scroll', positionTooltip, true);
-        window.addEventListener('resize', positionTooltip);
-    });
+        const selector = ".header-help[data-tooltip], #ranksByPosition a[data-tooltip]";
+        document.querySelectorAll(selector).forEach(element => {
+            element.addEventListener("mouseenter", () => show(element));
+            element.addEventListener("mouseleave", () => hide(element));
+            element.addEventListener("focus", () => show(element));
+            element.addEventListener("blur", () => hide(element));
+            if (element.matches(".header-help")) {
+                element.addEventListener("click", event => event.stopPropagation());
+            }
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") hide(active);
+        });
+        window.addEventListener("scroll", positionTooltip, true);
+        window.addEventListener("resize", positionTooltip);
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, {once: true});
+    } else {
+        init();
+    }
 }
 
 // ===================================
