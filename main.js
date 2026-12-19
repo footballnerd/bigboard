@@ -98,7 +98,7 @@ async function tableTooltips() {
             tooltip.style.display = "none";
         }
 
-        const selector = ".header-help[data-tooltip], #ranksByPosition a[data-tooltip]";
+        const selector = ".tooltip";
         document.querySelectorAll(selector).forEach(element => {
             element.addEventListener("mouseenter", () => show(element));
             element.addEventListener("mouseleave", () => hide(element));
