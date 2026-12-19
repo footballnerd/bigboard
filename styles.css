@@ -995,7 +995,7 @@ tbody tr:hover td:first-child {
 
 .tag {
 
-  min-width: 40px;
+  min-width: 55px;
 
   height: 24px;
 
@@ -2933,7 +2933,7 @@ tbody tr:hover td:first-child {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
+    width: 55x;
     height: 24px;
     vertical-align: middle;
     flex-shrink: 0;
