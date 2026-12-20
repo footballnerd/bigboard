@@ -326,10 +326,10 @@ function boardSharing() {
     menu.hidden = true;
     menu.setAttribute('aria-label', 'Share rankings');
     const choices = [
-        ['top', 'x', 'Share top-10 on X'],
+        ['top', 'x', 'Share prospects on X'],
         ['risers', 'x', 'Share risers on X'],
         ['fallers', 'x', 'Share fallers on X'],
-        ['top', 'bluesky', 'Share top-10 on Bluesky'],
+        ['top', 'bluesky', 'Share prospects on Bluesky'],
         ['risers', 'bluesky', 'Share risers on Bluesky'],
         ['fallers', 'bluesky', 'Share fallers on Bluesky']
     ];
