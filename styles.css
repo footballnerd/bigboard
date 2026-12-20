@@ -2933,7 +2933,7 @@ tbody tr:hover td:first-child {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 55x;
+    width: 55px;
     height: 24px;
     vertical-align: middle;
     flex-shrink: 0;

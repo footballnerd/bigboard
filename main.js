@@ -438,9 +438,11 @@ function boardSharing() {
         const isPosition = path.startsWith('/positions/');
         const scope = pageScope() || 'Rankings'
 
+        console.log(scope);
+
         const title = kind === 'top'
-            ? `🔴 Top ${scope}`
-            : `🔴 Top ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
+            ? `Highest Ranking Prospects · ${scope}`
+            : `Top ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
 
         const heading = `🏈 2027 NFL Draft\n\n${title}`;
         const url = 'https://bigboard.cc' + path;
