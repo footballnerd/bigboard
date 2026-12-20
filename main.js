@@ -380,11 +380,11 @@ function boardSharing() {
     function pageScope() {
         const path = window.location.pathname;
 
-        if (path.startsWith('/schools/')) {
-            const school = Array.from(document.querySelectorAll('#schoolSelector option'))
-                .find(option => option.value === path);
+        console.log(path);
 
-            return school?.textContent.trim() || '';
+        if (path.startsWith('/schools/')) {
+            return document.querySelector('#schoolSelector option:checked')
+                ?.textContent.trim() || '';
         }
 
         if (path.startsWith('/positions/')) {
@@ -437,8 +437,6 @@ function boardSharing() {
         const isSchool = path.startsWith('/schools/');
         const isPosition = path.startsWith('/positions/');
         const scope = pageScope() || 'Rankings'
-
-        console.log(scope);
 
         const title = kind === 'top'
             ? `Highest Ranking Prospects · ${scope}`
