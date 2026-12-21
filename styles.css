@@ -1792,7 +1792,7 @@ img.bb-photo-season {
   .mp-rank {
     font: 750 clamp(15px, 4.4vw, 18px)/1 var(--sans);
     letter-spacing: -.045em;
-    text-align: center;
+    text-align: left;
     overflow-wrap: anywhere;
   }
 
