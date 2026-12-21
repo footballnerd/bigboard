@@ -50,64 +50,6 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/rocco-becht#webpage","name":"Rocco Becht (Penn State QB) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/rocco-becht","description":"Rocco Becht: 2027 NFL Draft Quarterback prospect from Penn State; No. 523 overall in the consensus; No. 22 at QB; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/rocco-becht#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/rocco-becht#player","name":"Rocco Becht","affiliation":{"@type":"CollegeOrUniversity","name":"Penn State"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Quarterback Rankings","item":"https://bigboard.cc/positions/2027-quarterback-rankings"},{"@type":"ListItem","position":3,"name":"Rocco Becht","item":"https://bigboard.cc/players/rocco-becht"}]}]}</script>
 
-    <style>
-.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
-.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
-.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
-.bb-identity .player-sub{margin-top:6px;display:block}
-.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
-.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
-.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
-img.bb-photo-season{width:19px;height:19px}
-.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
-.bb-related span{min-width:0;overflow-wrap:anywhere}
-.bb-related small{display:block}
-.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
-@media(max-width:640px){
-.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
-.bb-identity .bb-photo-face{width:95px;height:95px}
-.bb-identity .bb-photo-mark{display:none}
-.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
-.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
-}
-/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
-.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
-.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
-/* Keep these overrides local to full player profiles. */
-.player-profile .bb-identity .player-sub,
-.player-profile .bb-identity .player-sub a{color:#d1d2d7}
-.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
-.bb-roster{white-space:nowrap}
-.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
-.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
-.player-profile .quick-stats-2 .stat span{color:#a9abb4}
-@media(min-width:768px){
-  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
-  /* Restore label proportions and round markers after shortening the plot. */
-  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
-}
-@media(max-width:640px){
-  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
-  .bb-identity .bb-roster-separator{display:none}
-  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
-}
-@media(max-width:760px){
-  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
-  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
-  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
-  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
-  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
-    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
-  }
-}
-@media(max-width:500px){
-  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
-  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
-    font-size:20px;transform:translateX(5px) scaleX(.86)
-  }
-}
-</style>
 </head>
 
 <body>
@@ -291,9 +233,9 @@ img.bb-photo-season{width:19px;height:19px}
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Penn State</h2>
         <p><a href="/schools/2027-penn-state-prospects">View all Penn State NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Penn State"><a class="bb-related" href="/players/audavion-collins"><img class="bb-photo-peer" alt="" src="/img/players/4837460.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Audavion Collins<small>Penn State · CB7 · No. 53 overall</small></span></a>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Penn State"><a class="bb-related" href="/players/audavion-collins"><img class="bb-photo-peer" alt="" src="/img/players/4837460.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Audavion Collins<small>Penn State · CB7 · No. 54 overall</small></span></a>
 <a class="bb-related" href="/players/tony-rojas"><img class="bb-photo-peer" alt="" src="/img/players/4918098.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Tony Rojas<small>Penn State · LB7 · No. 68 overall</small></span></a>
-<a class="bb-related" href="/players/andrew-rappleyea"><img class="bb-photo-peer" alt="" src="/img/players/4899484.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Andrew Rappleyea<small>Penn State · TE11 · No. 202 overall</small></span></a>
+<a class="bb-related" href="/players/andrew-rappleyea"><img class="bb-photo-peer" alt="" src="/img/players/4899484.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Andrew Rappleyea<small>Penn State · TE11 · No. 203 overall</small></span></a>
 <a class="bb-related" href="/players/anthony-donkoh"><img class="bb-photo-peer" alt="" src="/img/players/4916884.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Anthony Donkoh<small>Penn State · OL39 · No. 215 overall</small></span></a>
 <a class="bb-related" href="/players/marcus-neal"><img class="bb-photo-peer" alt="" src="/img/players/5173604.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Marcus Neal<small>Penn State · S13 · No. 281 overall</small></span></a></nav>
     </section>
