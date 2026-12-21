@@ -1,3 +1,21 @@
+// Read the build ID from the generated preview metadata. Old pages fall back
+// to a single version per page load until they are rebuilt.
+const socialVersion = (() => {
+    for (const tag of document.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')) {
+        try {
+            const version = new URL(tag.content, document.baseURI).searchParams.get('v');
+            if (version) return version;
+        } catch { /* Ignore a malformed preview URL. */ }
+    }
+    return String(Date.now());
+})();
+
+function versionedShareURL(href) {
+    const url = new URL(href, window.location.origin);
+    url.searchParams.set('v', socialVersion);
+    return url;
+}
+
 // ===================================
 // Player links
 // ===================================
@@ -249,7 +267,7 @@ function playerSharing() {
             activeButton = button;
             button.setAttribute('aria-expanded', 'true');
             const data = button.dataset;
-            const url = new URL(data.shareUrl, window.location.origin);
+            const url = versionedShareURL(data.shareUrl);
             const trend = data.shareTrend === '' ? 'Unavailable'
                 : Number(data.shareTrend) < 0 ? `▲ ${Math.abs(Number(data.shareTrend))}`
                 : Number(data.shareTrend) > 0 ? `▼ ${Number(data.shareTrend)}` : '—';
@@ -447,7 +465,7 @@ function boardSharing() {
             : `Top ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
 
         const heading = `🏈 2027 NFL Draft\n\n${title}`;
-        const url = 'https://bigboard.cc' + path;
+        const url = versionedShareURL('https://bigboard.cc' + path).href;
         const limit = platform === 'x' ? 280 : 300;
 
         // Include positions only on the overall rankings page.
@@ -460,7 +478,9 @@ function boardSharing() {
         }).join('\n');
 
         const fits = body =>
-            postWeight(`${heading}\n\n${body}\n\n`) + 23 <= limit;
+            platform === 'x'
+                ? postWeight(`${heading}\n\n${body}\n\n`) + 23 <= limit
+                : Array.from(`${heading}\n\n${body}\n\n${url}`).length <= limit;
 
         let body = format(!isSchool && !isPosition);
 
