@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/judge-collier#webpage","name":"Judge Collier (South Carolina CB) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/judge-collier","description":"Judge Collier: 2027 NFL Draft Cornerback prospect from South Carolina; No. 348 overall in the consensus; No. 62 at CB; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/judge-collier#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/judge-collier#player","name":"Judge Collier","affiliation":{"@type":"CollegeOrUniversity","name":"South Carolina"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Cornerback Rankings","item":"https://bigboard.cc/positions/2027-cornerback-rankings"},{"@type":"ListItem","position":3,"name":"Judge Collier","item":"https://bigboard.cc/players/judge-collier"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,34 +132,41 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/5077110.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Judge Collier</h1>
 
-            <p class="player-sub"><a href="/schools/2027-south-carolina-prospects">South Carolina</a> · <a href="/positions/2027-cornerback-rankings">Cornerback</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-south-carolina-prospects">South Carolina</a> · <a href="/positions/2027-cornerback-rankings">Cornerback</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Senior · #8</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-s8ki8u">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-ggsclc">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #348</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Judge Collier: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-s8ki8u-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Judge Collier: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-ggsclc-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#340</text><line class="bbh-grid" x1="49" x2="638" y1="90.67" y2="90.67" />
       <text class="bbh-axis" x="38" y="94.67" text-anchor="end">#350</text><line class="bbh-grid" x1="49" x2="638" y1="156.33" y2="156.33" />
       <text class="bbh-axis" x="38" y="160.33" text-anchor="end">#360</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#370</text><path class="bbh-area" fill="url(#bbh-s8ki8u-gradient)" d="M 49.00 51.27 L 343.50 176.03 L 638.00 77.53 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 51.27 L 343.50 176.03 L 638.00 77.53" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Nov 30</text><text class="bbh-axis" x="343.50" y="250" text-anchor="middle">Dec 7</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#370</text><path class="bbh-area" fill="url(#bbh-ggsclc-gradient)" d="M 49.00 51.27 L 245.33 176.03 L 441.67 77.53 L 638.00 77.53 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 51.27 L 245.33 176.03 L 441.67 77.53 L 638.00 77.53" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Nov 30</text><text class="bbh-axis" x="245.33" y="250" text-anchor="middle">Dec 7</text><text class="bbh-axis" x="441.67" y="250" text-anchor="middle">Dec 14</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of November 30, 2026; overall #344; position #57; 4 boards">
       <circle class="bbh-hit" cx="49.00" cy="51.27" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="51.27" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #363; position #61; 4 boards">
-      <circle class="bbh-hit" cx="343.50" cy="176.03" r="10" />
-      <circle class="bbh-dot" cx="343.50" cy="176.03" r="4.3" />
+      <circle class="bbh-hit" cx="245.33" cy="176.03" r="10" />
+      <circle class="bbh-dot" cx="245.33" cy="176.03" r="4.3" />
     </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #348; position #62; 4 boards">
+      <circle class="bbh-hit" cx="441.67" cy="77.53" r="10" />
+      <circle class="bbh-dot" cx="441.67" cy="77.53" r="4.3" />
+    </g><g class="bbh-point" data-point="3" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #348; position #62; 4 boards">
       <circle class="bbh-hit" cx="638.00" cy="77.53" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="77.53" r="4.3" />
     </g></g>
@@ -113,7 +178,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #57 · 4 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 347.3</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(357.5 54.0)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(259.3 54.0)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 7, 2026</text>
@@ -121,7 +186,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #61 · 4 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 340.3</text>
-  </g><g class="bbh-tooltip" data-point="2" transform="translate(404.0 91.5)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(207.7 91.5)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -129,11 +194,20 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #62 · 4 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 321.8</text>
+  </g><g class="bbh-tooltip" data-point="3" transform="translate(404.0 91.5)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#348 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #62 · 4 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 322.0</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-s8ki8u"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-s8ki8u"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-s8ki8u"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-s8ki8u"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-s8ki8u"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-s8ki8u"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-ggsclc"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-ggsclc"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-ggsclc"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-ggsclc"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-ggsclc"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-ggsclc"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-ggsclc"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-ggsclc"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -144,7 +218,7 @@
 
             <div class="stat"><strong>6′ 2″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>206lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>206 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -156,7 +230,7 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Judge Collier plays cornerback for South Carolina and ranks No. 348 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Judge Collier ranks No. 62 among cornerbacks. The average ranking across included analyst boards is 321.8.</p>
+        <p>When will Judge Collier get drafted? Judge Collier plays cornerback for South Carolina and ranks No. 348 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Judge Collier ranks No. 62 among cornerbacks. The average ranking across included analyst boards is 322.0.</p>
 
         <p>Listed measurements: 6′ 2″ and 206 lb. Hometown: Rock Hill, SC.</p>
 
@@ -171,7 +245,7 @@
 
         <p>Across 4 seasons with statistics (2023–2026), the available box scores list 96 total tackles and 13 passes defended for Judge Collier.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2023</td><td>South Carolina</td><td>10</td><td>—</td><td>0</td><td>0</td></tr><tr><td>2024</td><td>South Carolina</td><td>28</td><td>—</td><td>8</td><td>3</td></tr><tr><td>2025</td><td>South Carolina</td><td>28</td><td>—</td><td>1</td><td>1</td></tr><tr><td>2026</td><td>South Carolina</td><td>30</td><td>—</td><td>4</td><td>0</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>96</td><td>—</td><td>13</td><td>4</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2023</td><td><img class="bb-photo-season" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">South Carolina</td><td>10</td><td>—</td><td>0</td><td>0</td></tr><tr><td>2024</td><td><img class="bb-photo-season" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">South Carolina</td><td>28</td><td>—</td><td>8</td><td>3</td></tr><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">South Carolina</td><td>28</td><td>—</td><td>1</td><td>1</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/2579-dark.webp" data-backup="/img/teams/2579.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">South Carolina</td><td>30</td><td>—</td><td>4</td><td>0</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>96</td><td>—</td><td>13</td><td>4</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -197,19 +271,19 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 cornerbacks</h2>
         <p><a href="/positions/2027-cornerback-rankings">View full 2027 Cornerback rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/simeon-harris">Simeon Harris<small>Fresno State · CB60 · No. 342 overall</small></a>
-<a href="/players/davaughn-patterson">Davaughn Patterson<small>Wake Forest · CB61 · No. 343 overall</small></a>
-<a href="/players/zion-tracy">Zion Tracy<small>Penn State · CB63 · No. 351 overall</small></a>
-<a href="/players/daniel-harris">Daniel Harris<small>California · CB64 · No. 357 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/simeon-harris"><img class="bb-photo-peer" alt="" src="/img/players/4715346.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Simeon Harris<small>Fresno State · CB60 · No. 341 overall</small></span></a>
+<a class="bb-related" href="/players/davaughn-patterson"><img class="bb-photo-peer" alt="" src="/img/players/5054378.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Davaughn Patterson<small>Wake Forest · CB61 · No. 343 overall</small></span></a>
+<a class="bb-related" href="/players/zion-tracy"><img class="bb-photo-peer" alt="" src="/img/players/5100946.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Zion Tracy<small>Penn State · CB63 · No. 351 overall</small></span></a>
+<a class="bb-related" href="/players/daniel-harris"><img class="bb-photo-peer" alt="" src="/img/players/4870753.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Daniel Harris<small>California · CB64 · No. 357 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from South Carolina</h2>
         <p><a href="/schools/2027-south-carolina-prospects">View all South Carolina NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from South Carolina"><a href="/players/dylan-stewart">Dylan Stewart<small>South Carolina · ED2 · No. 4 overall</small></a>
-<a href="/players/vicari-swain">Vicari Swain<small>South Carolina · CB11 · No. 71 overall</small></a>
-<a href="/players/jacarrius-peak">Jacarrius Peak<small>South Carolina · OL15 · No. 94 overall</small></a>
-<a href="/players/fred-johnson">Fred Johnson<small>South Carolina · LB11 · No. 98 overall</small></a>
-<a href="/players/nyck-harbor">Nyck Harbor<small>South Carolina · WR24 · No. 160 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from South Carolina"><a class="bb-related" href="/players/dylan-stewart"><img class="bb-photo-peer" alt="" src="/img/players/5079709.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Dylan Stewart<small>South Carolina · ED2 · No. 4 overall</small></span></a>
+<a class="bb-related" href="/players/vicari-swain"><img class="bb-photo-peer" alt="" src="/img/players/4921117.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Vicari Swain<small>South Carolina · CB11 · No. 71 overall</small></span></a>
+<a class="bb-related" href="/players/jacarrius-peak"><img class="bb-photo-peer" alt="" src="/img/players/4911915.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jacarrius Peak<small>South Carolina · OL15 · No. 94 overall</small></span></a>
+<a class="bb-related" href="/players/fred-johnson"><img class="bb-photo-peer" alt="" src="/img/players/5147146.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Fred Johnson<small>South Carolina · LB10 · No. 97 overall</small></span></a>
+<a class="bb-related" href="/players/nyck-harbor"><img class="bb-photo-peer" alt="" src="/img/players/4870745.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Nyck Harbor<small>South Carolina · WR24 · No. 161 overall</small></span></a></nav>
     </section>
 
     </div>

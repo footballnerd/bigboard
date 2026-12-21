@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/daniel-wingate#webpage","name":"Daniel Wingate (Maryland LB) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/daniel-wingate","description":"Daniel Wingate: 2027 NFL Draft Linebacker prospect from Maryland; No. 512 overall in the consensus; No. 61 at LB; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/daniel-wingate#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/daniel-wingate#player","name":"Daniel Wingate","affiliation":{"@type":"CollegeOrUniversity","name":"Maryland"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Linebacker Rankings","item":"https://bigboard.cc/positions/2027-linebacker-rankings"},{"@type":"ListItem","position":3,"name":"Daniel Wingate","item":"https://bigboard.cc/players/daniel-wingate"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,31 +132,38 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/4921326.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Daniel Wingate</h1>
 
-            <p class="player-sub"><a href="/schools/2027-maryland-prospects">Maryland</a> · <a href="/positions/2027-linebacker-rankings">Linebacker</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-maryland-prospects">Maryland</a> · <a href="/positions/2027-linebacker-rankings">Linebacker</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Senior · #1</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-11ac77z">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-pik1kh">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #512</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Daniel Wingate: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-11ac77z-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Daniel Wingate: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-pik1kh-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#505</text><line class="bbh-grid" x1="49" x2="638" y1="74.25" y2="74.25" />
       <text class="bbh-axis" x="38" y="78.25" text-anchor="end">#510</text><line class="bbh-grid" x1="49" x2="638" y1="123.50" y2="123.50" />
       <text class="bbh-axis" x="38" y="127.50" text-anchor="end">#515</text><line class="bbh-grid" x1="49" x2="638" y1="172.75" y2="172.75" />
       <text class="bbh-axis" x="38" y="176.75" text-anchor="end">#520</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#525</text><path class="bbh-area" fill="url(#bbh-11ac77z-gradient)" d="M 49.00 192.45 L 638.00 93.95 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 192.45 L 638.00 93.95" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Dec 7</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#525</text><path class="bbh-area" fill="url(#bbh-pik1kh-gradient)" d="M 49.00 192.45 L 343.50 93.95 L 638.00 93.95 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 192.45 L 343.50 93.95 L 638.00 93.95" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Dec 7</text><text class="bbh-axis" x="343.50" y="250" text-anchor="middle">Dec 14</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #522; position #61; 3 boards">
       <circle class="bbh-hit" cx="49.00" cy="192.45" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="192.45" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #512; position #61; 3 boards">
+      <circle class="bbh-hit" cx="343.50" cy="93.95" r="10" />
+      <circle class="bbh-dot" cx="343.50" cy="93.95" r="4.3" />
+    </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #512; position #61; 3 boards">
       <circle class="bbh-hit" cx="638.00" cy="93.95" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="93.95" r="4.3" />
     </g></g>
@@ -110,7 +175,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #61 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 539.9</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(404.0 107.9)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(357.5 107.9)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -118,10 +183,19 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #61 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 512.4</text>
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(404.0 107.9)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#512 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #61 · 3 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 512.0</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-11ac77z"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-11ac77z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-11ac77z"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-11ac77z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-pik1kh"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-pik1kh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-pik1kh"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-pik1kh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-pik1kh"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-pik1kh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -132,7 +206,7 @@
 
             <div class="stat"><strong>6′ 5″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>238lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>238 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -144,7 +218,7 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Daniel Wingate plays linebacker for Maryland and ranks No. 512 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Daniel Wingate ranks No. 61 among linebackers. The average ranking across included analyst boards is 512.4.</p>
+        <p>When will Daniel Wingate get drafted? Daniel Wingate plays linebacker for Maryland and ranks No. 512 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Daniel Wingate ranks No. 61 among linebackers. The average ranking across included analyst boards is 512.0.</p>
 
         <p>Listed measurements: 6′ 5″ and 238 lb. Hometown: Bowie, MD.</p>
 
@@ -159,7 +233,7 @@
 
         <p>Across 4 seasons with statistics (2023–2026), the available box scores list 241 total tackles, 17.5 tackles for loss, and 1.5 sacks for Daniel Wingate.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">TFL</th><th scope="col">Sacks</th><th scope="col">QB HUR</th></tr></thead><tbody><tr><td>2023</td><td>Maryland</td><td>11</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2024</td><td>Maryland</td><td>50</td><td>6.5</td><td>0</td><td>1</td></tr><tr><td>2025</td><td>Maryland</td><td>102</td><td>6.5</td><td>1.5</td><td>2</td></tr><tr><td>2026</td><td>Maryland</td><td>78</td><td>3.5</td><td>0</td><td>0</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>241</td><td>17.5</td><td>1.5</td><td>3</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">TFL</th><th scope="col">Sacks</th><th scope="col">QB HUR</th></tr></thead><tbody><tr><td>2023</td><td><img class="bb-photo-season" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Maryland</td><td>11</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2024</td><td><img class="bb-photo-season" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Maryland</td><td>50</td><td>6.5</td><td>0</td><td>1</td></tr><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Maryland</td><td>102</td><td>6.5</td><td>1.5</td><td>2</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/120-dark.webp" data-backup="/img/teams/120.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Maryland</td><td>78</td><td>3.5</td><td>0</td><td>0</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>241</td><td>17.5</td><td>1.5</td><td>3</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -185,18 +259,18 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 linebackers</h2>
         <p><a href="/positions/2027-linebacker-rankings">View full 2027 Linebacker rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/jared-lloyd">Jared Lloyd<small>Missouri State · LB59 · No. 498 overall</small></a>
-<a href="/players/justin-flowe">Justin Flowe<small>UNLV · LB60 · No. 507 overall</small></a>
-<a href="/players/robert-woodyard">Robert Woodyard<small>Missouri · LB62 · No. 521 overall</small></a>
-<a href="/players/gabe-harris">Gabe Harris<small>Georgia · LB63 · No. 527 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/jared-lloyd"><img class="bb-photo-peer" alt="" src="/img/players/5085721.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jared Lloyd<small>Missouri State · LB59 · No. 497 overall</small></span></a>
+<a class="bb-related" href="/players/justin-flowe"><img class="bb-photo-peer" alt="" src="/img/players/4428986.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Justin Flowe<small>UNLV · LB60 · No. 504 overall</small></span></a>
+<a class="bb-related" href="/players/robert-woodyard"><img class="bb-photo-peer" alt="" src="/img/players/4685604.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Robert Woodyard<small>Missouri · LB62 · No. 521 overall</small></span></a>
+<a class="bb-related" href="/players/gabe-harris"><img class="bb-photo-peer" alt="" src="/img/players/4870716.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Gabe Harris<small>Georgia · LB63 · No. 528 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Maryland</h2>
         <p><a href="/schools/2027-maryland-prospects">View all Maryland NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Maryland"><a href="/players/rahtrel-perry">Rahtrel Perry<small>Maryland · OL26 · No. 161 overall</small></a>
-<a href="/players/jamare-glasker">Jamare Glasker<small>Maryland · CB65 · No. 375 overall</small></a>
-<a href="/players/tellek-lockette">Tellek Lockette<small>Maryland · OL65 · No. 378 overall</small></a>
-<a href="/players/dontay-joyner">Dontay Joyner<small>Maryland · CB74 · No. 423 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Maryland"><a class="bb-related" href="/players/rahtrel-perry"><img class="bb-photo-peer" alt="" src="/img/players/5094098.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Rahtrel Perry<small>Maryland · OL26 · No. 160 overall</small></span></a>
+<a class="bb-related" href="/players/jamare-glasker"><img class="bb-photo-peer" alt="" src="/img/players/4912140.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jamare Glasker<small>Maryland · CB65 · No. 375 overall</small></span></a>
+<a class="bb-related" href="/players/tellek-lockette"><img class="bb-photo-peer" alt="" src="/img/players/4812378.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Tellek Lockette<small>Maryland · OL65 · No. 377 overall</small></span></a>
+<a class="bb-related" href="/players/dontay-joyner"><img class="bb-photo-peer" alt="" src="/img/players/4870829.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Dontay Joyner<small>Maryland · CB73 · No. 420 overall</small></span></a></nav>
     </section>
 
     </div>

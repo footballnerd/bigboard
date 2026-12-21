@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/cooper-barkate#webpage","name":"Cooper Barkate (Miami WR) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/cooper-barkate","description":"Cooper Barkate: 2027 NFL Draft Wide Receiver prospect from Miami; No. 137 overall in the consensus; No. 20 at WR; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/cooper-barkate#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/cooper-barkate#player","name":"Cooper Barkate","affiliation":{"@type":"CollegeOrUniversity","name":"Miami"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Wide Receiver Rankings","item":"https://bigboard.cc/positions/2027-wide-receiver-rankings"},{"@type":"ListItem","position":3,"name":"Cooper Barkate","item":"https://bigboard.cc/players/cooper-barkate"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,56 +132,63 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/2390-dark.webp" data-backup="/img/teams/2390.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/4804878.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Cooper Barkate</h1>
 
-            <p class="player-sub"><a href="/schools/2027-miami-prospects">Miami</a> · <a href="/positions/2027-wide-receiver-rankings">Wide Receiver</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/2390-dark.webp" data-backup="/img/teams/2390.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-miami-prospects">Miami</a> · <a href="/positions/2027-wide-receiver-rankings">Wide Receiver</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Senior · #18</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-rx2kck">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-g5aep2">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #137</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Cooper Barkate: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-rx2kck-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Cooper Barkate: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-g5aep2-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#60</text><line class="bbh-grid" x1="49" x2="638" y1="64.40" y2="64.40" />
       <text class="bbh-axis" x="38" y="68.40" text-anchor="end">#80</text><line class="bbh-grid" x1="49" x2="638" y1="103.80" y2="103.80" />
       <text class="bbh-axis" x="38" y="107.80" text-anchor="end">#100</text><line class="bbh-grid" x1="49" x2="638" y1="143.20" y2="143.20" />
       <text class="bbh-axis" x="38" y="147.20" text-anchor="end">#120</text><line class="bbh-grid" x1="49" x2="638" y1="182.60" y2="182.60" />
       <text class="bbh-axis" x="38" y="186.60" text-anchor="end">#140</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#160</text><path class="bbh-area" fill="url(#bbh-rx2kck-gradient)" d="M 49.00 72.28 L 361.91 99.86 L 435.53 78.19 L 453.94 68.34 L 582.78 141.23 L 601.19 125.47 L 619.59 149.11 L 638.00 176.69 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 72.28 L 361.91 99.86 L 435.53 78.19 L 453.94 68.34 L 582.78 141.23 L 601.19 125.47 L 619.59 149.11 L 638.00 176.69" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">May 4</text><text class="bbh-axis" x="251.47" y="250" text-anchor="middle">Jul 20</text><text class="bbh-axis" x="435.53" y="250" text-anchor="middle">Sep 28</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#160</text><path class="bbh-area" fill="url(#bbh-g5aep2-gradient)" d="M 49.00 72.28 L 352.42 99.86 L 423.82 78.19 L 441.67 68.34 L 566.61 141.23 L 584.45 125.47 L 602.30 149.11 L 620.15 176.69 L 638.00 176.69 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 72.28 L 352.42 99.86 L 423.82 78.19 L 441.67 68.34 L 566.61 141.23 L 584.45 125.47 L 602.30 149.11 L 620.15 176.69 L 638.00 176.69" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">May 4</text><text class="bbh-axis" x="245.33" y="250" text-anchor="middle">Jul 20</text><text class="bbh-axis" x="441.67" y="250" text-anchor="middle">Oct 5</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of May 4, 2026; overall #84; position #14; 3 boards">
       <circle class="bbh-hit" cx="49.00" cy="72.28" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="72.28" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of August 31, 2026; overall #98; position #15; 3 boards">
-      <circle class="bbh-hit" cx="361.91" cy="99.86" r="10" />
-      <circle class="bbh-dot" cx="361.91" cy="99.86" r="4.3" />
+      <circle class="bbh-hit" cx="352.42" cy="99.86" r="10" />
+      <circle class="bbh-dot" cx="352.42" cy="99.86" r="4.3" />
     </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
     aria-label="Week of September 28, 2026; overall #87; position #14; 3 boards">
-      <circle class="bbh-hit" cx="435.53" cy="78.19" r="10" />
-      <circle class="bbh-dot" cx="435.53" cy="78.19" r="4.3" />
+      <circle class="bbh-hit" cx="423.82" cy="78.19" r="10" />
+      <circle class="bbh-dot" cx="423.82" cy="78.19" r="4.3" />
     </g><g class="bbh-point" data-point="3" tabindex="0" role="group"
     aria-label="Week of October 5, 2026; overall #82; position #13; 3 boards">
-      <circle class="bbh-hit" cx="453.94" cy="68.34" r="10" />
-      <circle class="bbh-dot" cx="453.94" cy="68.34" r="4.3" />
+      <circle class="bbh-hit" cx="441.67" cy="68.34" r="10" />
+      <circle class="bbh-dot" cx="441.67" cy="68.34" r="4.3" />
     </g><g class="bbh-point" data-point="4" tabindex="0" role="group"
     aria-label="Week of November 23, 2026; overall #119; position #17; 4 boards">
-      <circle class="bbh-hit" cx="582.78" cy="141.23" r="10" />
-      <circle class="bbh-dot" cx="582.78" cy="141.23" r="4.3" />
+      <circle class="bbh-hit" cx="566.61" cy="141.23" r="10" />
+      <circle class="bbh-dot" cx="566.61" cy="141.23" r="4.3" />
     </g><g class="bbh-point" data-point="5" tabindex="0" role="group"
     aria-label="Week of November 30, 2026; overall #111; position #16; 8 boards">
-      <circle class="bbh-hit" cx="601.19" cy="125.47" r="10" />
-      <circle class="bbh-dot" cx="601.19" cy="125.47" r="4.3" />
+      <circle class="bbh-hit" cx="584.45" cy="125.47" r="10" />
+      <circle class="bbh-dot" cx="584.45" cy="125.47" r="4.3" />
     </g><g class="bbh-point" data-point="6" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #123; position #18; 9 boards">
-      <circle class="bbh-hit" cx="619.59" cy="149.11" r="10" />
-      <circle class="bbh-dot" cx="619.59" cy="149.11" r="4.3" />
+      <circle class="bbh-hit" cx="602.30" cy="149.11" r="10" />
+      <circle class="bbh-dot" cx="602.30" cy="149.11" r="4.3" />
     </g><g class="bbh-point" data-point="7" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #137; position #20; 8 boards">
+      <circle class="bbh-hit" cx="620.15" cy="176.69" r="10" />
+      <circle class="bbh-dot" cx="620.15" cy="176.69" r="4.3" />
+    </g><g class="bbh-point" data-point="8" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #137; position #20; 8 boards">
       <circle class="bbh-hit" cx="638.00" cy="176.69" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="176.69" r="4.3" />
     </g></g>
@@ -135,7 +200,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #14 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 86.6</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(375.9 113.9)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(366.4 113.9)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">AUG 31, 2026</text>
@@ -143,7 +208,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #15 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 84.5</text>
-  </g><g class="bbh-tooltip" data-point="2" transform="translate(201.5 92.2)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(189.8 92.2)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">SEP 28, 2026</text>
@@ -151,7 +216,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #14 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 97.5</text>
-  </g><g class="bbh-tooltip" data-point="3" transform="translate(219.9 82.3)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="3" transform="translate(207.7 82.3)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">OCT 5, 2026</text>
@@ -159,7 +224,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #13 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 98.7</text>
-  </g><g class="bbh-tooltip" data-point="4" transform="translate(348.8 19.2)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="4" transform="translate(332.6 19.2)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">NOV 23, 2026</text>
@@ -167,7 +232,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #17 · 4 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 104.9</text>
-  </g><g class="bbh-tooltip" data-point="5" transform="translate(367.2 139.5)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="5" transform="translate(350.5 139.5)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">NOV 30, 2026</text>
@@ -175,7 +240,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #16 · 8 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 112.7</text>
-  </g><g class="bbh-tooltip" data-point="6" transform="translate(385.6 27.1)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="6" transform="translate(368.3 27.1)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 7, 2026</text>
@@ -183,7 +248,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #18 · 9 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 128.7</text>
-  </g><g class="bbh-tooltip" data-point="7" transform="translate(404.0 54.7)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="7" transform="translate(386.2 54.7)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -191,16 +256,25 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #20 · 8 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 133.5</text>
+  </g><g class="bbh-tooltip" data-point="8" transform="translate(404.0 54.7)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#137 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #20 · 8 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 133.7</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="4"]:hover) .bbh-tooltip[data-point="4"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="4"]:focus) .bbh-tooltip[data-point="4"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="5"]:hover) .bbh-tooltip[data-point="5"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="5"]:focus) .bbh-tooltip[data-point="5"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="6"]:hover) .bbh-tooltip[data-point="6"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="6"]:focus) .bbh-tooltip[data-point="6"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-rx2kck"]:has(.bbh-point[data-point="7"]:hover) .bbh-tooltip[data-point="7"],.bbh[data-chart-id="bbh-rx2kck"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="7"]:focus) .bbh-tooltip[data-point="7"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="4"]:hover) .bbh-tooltip[data-point="4"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="4"]:focus) .bbh-tooltip[data-point="4"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="5"]:hover) .bbh-tooltip[data-point="5"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="5"]:focus) .bbh-tooltip[data-point="5"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="6"]:hover) .bbh-tooltip[data-point="6"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="6"]:focus) .bbh-tooltip[data-point="6"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="7"]:hover) .bbh-tooltip[data-point="7"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="7"]:focus) .bbh-tooltip[data-point="7"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-g5aep2"]:has(.bbh-point[data-point="8"]:hover) .bbh-tooltip[data-point="8"],.bbh[data-chart-id="bbh-g5aep2"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="8"]:focus) .bbh-tooltip[data-point="8"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -211,7 +285,7 @@
 
             <div class="stat"><strong>6′ 1″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>195lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>195 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -223,18 +297,12 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Cooper Barkate plays wide receiver for Miami and ranks No. 137 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Cooper Barkate ranks No. 20 among wide receivers. The average ranking across included analyst boards is 133.5.</p>
+        <p>When will Cooper Barkate get drafted? Cooper Barkate plays wide receiver for Miami and ranks No. 137 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Cooper Barkate ranks No. 20 among wide receivers. The average ranking across included analyst boards is 133.7.</p>
 
         <p>Listed measurements: 6′ 1″ and 195 lb. Hometown: Newport Beach, CA.</p>
 
         <p>Cooper Barkate was recruited by Harvard as part of the 2022 recruiting class and was a 3-star prospect, ranked No. 435 overall. He attended high school in Santa Ana, CA.</p>
 
-    </section>
-<section class="widget-card bb-player-section bb-player-analysis" aria-labelledby="consensus-analysis-heading">
-        <h2 id="consensus-analysis-heading">2027 NFL Draft consensus analysis</h2>
-        <div class="bb-player-metrics"><div class="bb-player-metric"><strong>No. 20 of 61</strong><span>2027 wide receivers listed</span></div><div class="bb-player-metric"><strong>-18 spots</strong><span>30-day ranking movement</span></div></div>
-        <p class="bb-player-insight">From Nov 29, 2026 to Dec 20, 2026, Cooper Barkate fell 18 spots, moving from <strong>No. 119 to No. 137</strong> in the overall consensus rankings.</p>
-        <p class="bb-player-disclaimer">Consensus rankings reflect BigBoard.cc's aggregation methodology. Changes can reflect new or updated boards, adjustments to the source set, and methodology—not necessarily changes in player performance. A ranking range is not a statistical confidence interval.</p>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="production-heading">
 
@@ -244,7 +312,7 @@
 
         <p>Across 5 seasons with statistics (2022–2026), the available box scores list 247 receptions, 3,613 receiving yards, and 29 receiving touchdowns for Cooper Barkate.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">REC</th><th scope="col">Rec YDS</th><th scope="col">Rec TD</th><th scope="col">Y/REC</th></tr></thead><tbody><tr><td>2022</td><td>Harvard</td><td>10</td><td>157</td><td>0</td><td>15.7</td></tr><tr><td>2023</td><td>Harvard</td><td>38</td><td>467</td><td>3</td><td>12.3</td></tr><tr><td>2024</td><td>Harvard</td><td>63</td><td>1,084</td><td>11</td><td>17.2</td></tr><tr><td>2025</td><td>Duke</td><td>72</td><td>1,106</td><td>7</td><td>15.4</td></tr><tr><td>2026</td><td>Miami</td><td>64</td><td>799</td><td>8</td><td>12.5</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>247</td><td>3,613</td><td>29</td><td>14.6</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">REC</th><th scope="col">Rec YDS</th><th scope="col">Rec TD</th><th scope="col">Y/REC</th></tr></thead><tbody><tr><td>2022</td><td>Harvard</td><td>10</td><td>157</td><td>0</td><td>15.7</td></tr><tr><td>2023</td><td>Harvard</td><td>38</td><td>467</td><td>3</td><td>12.3</td></tr><tr><td>2024</td><td>Harvard</td><td>63</td><td>1,084</td><td>11</td><td>17.2</td></tr><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/150-dark.webp" data-backup="/img/teams/150.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Duke</td><td>72</td><td>1,106</td><td>7</td><td>15.4</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/2390-dark.webp" data-backup="/img/teams/2390.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Miami</td><td>64</td><td>799</td><td>8</td><td>12.5</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>247</td><td>3,613</td><td>29</td><td>14.6</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -280,19 +348,19 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 wide receivers</h2>
         <p><a href="/positions/2027-wide-receiver-rankings">View full 2027 Wide Receiver rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/duce-robinson">Duce Robinson<small>Florida State · WR18 · No. 127 overall</small></a>
-<a href="/players/braden-pegan">Braden Pegan<small>Utah · WR19 · No. 132 overall</small></a>
-<a href="/players/chris-marshall">Chris Marshall<small>Arkansas · WR21 · No. 143 overall</small></a>
-<a href="/players/isaiah-sategna">Isaiah Sategna<small>Oklahoma · WR22 · No. 151 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/duce-robinson"><img class="bb-photo-peer" alt="" src="/img/players/4870922.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Duce Robinson<small>Florida State · WR18 · No. 128 overall</small></span></a>
+<a class="bb-related" href="/players/braden-pegan"><img class="bb-photo-peer" alt="" src="/img/players/4869422.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Braden Pegan<small>Utah · WR19 · No. 132 overall</small></span></a>
+<a class="bb-related" href="/players/chris-marshall"><img class="bb-photo-peer" alt="" src="/img/players/4717430.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Chris Marshall<small>Arkansas · WR21 · No. 143 overall</small></span></a>
+<a class="bb-related" href="/players/isaiah-sategna"><img class="bb-photo-peer" alt="" src="/img/players/5080703.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Isaiah Sategna<small>Oklahoma · WR22 · No. 151 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Miami</h2>
         <p><a href="/schools/2027-miami-prospects">View all Miami NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Miami"><a href="/players/darian-mensah">Darian Mensah<small>Miami · QB4 · No. 17 overall</small></a>
-<a href="/players/ahmad-moten">Ahmad Moten<small>Miami · DT9 · No. 57 overall</small></a>
-<a href="/players/justin-scott">Justin Scott<small>Miami · DT10 · No. 63 overall</small></a>
-<a href="/players/damon-wilson">Damon Wilson<small>Miami · DT15 · No. 96 overall</small></a>
-<a href="/players/romanas-frederique">Romanas Frederique<small>Miami · CB21 · No. 108 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Miami"><a class="bb-related" href="/players/darian-mensah"><img class="bb-photo-peer" alt="" src="/img/players/5121169.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Darian Mensah<small>Miami · QB4 · No. 17 overall</small></span></a>
+<a class="bb-related" href="/players/ahmad-moten"><img class="bb-photo-peer" alt="" src="/img/players/4916996.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Ahmad Moten<small>Miami · DT9 · No. 58 overall</small></span></a>
+<a class="bb-related" href="/players/justin-scott"><img class="bb-photo-peer" alt="" src="/img/players/5079678.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Justin Scott<small>Miami · DT10 · No. 63 overall</small></span></a>
+<a class="bb-related" href="/players/damon-wilson"><img class="bb-photo-peer" alt="" src="/img/players/4871089.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Damon Wilson<small>Miami · DT15 · No. 96 overall</small></span></a>
+<a class="bb-related" href="/players/romanas-frederique"><img class="bb-photo-peer" alt="" src="/img/players/5226976.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Romanas Frederique<small>Miami · CB21 · No. 108 overall</small></span></a></nav>
     </section>
 
     </div>

@@ -16,8 +16,12 @@ async function playerLinks(){
         const html = await response.text();
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const card = doc.querySelector('.widget-card');
+
+        card.querySelectorAll('img').forEach(img => img.remove());
+
         const sub = card.querySelector('.player-sub');
         sub.innerHTML = `<a href="${url}">&#10551;</a> ` + sub.innerHTML;
+
         document.querySelector('#widgetContent').outerHTML = `
             <div>
                 ${card.outerHTML}

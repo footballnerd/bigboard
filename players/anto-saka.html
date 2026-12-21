@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/anto-saka#webpage","name":"Anto Saka (Texas A&M ED) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/anto-saka","description":"Anto Saka: 2027 NFL Draft Edge Defender prospect from Texas A&M; No. 172 overall in the consensus; No. 8 at ED; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/anto-saka#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/anto-saka#player","name":"Anto Saka","affiliation":{"@type":"CollegeOrUniversity","name":"Texas A&M"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Edge Defender Rankings","item":"https://bigboard.cc/positions/2027-edge-defender-rankings"},{"@type":"ListItem","position":3,"name":"Anto Saka","item":"https://bigboard.cc/players/anto-saka"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,50 +132,57 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/245-dark.webp" data-backup="/img/teams/245.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/4858848.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Anto Saka</h1>
 
-            <p class="player-sub"><a href="/schools/2027-texas-a-m-prospects">Texas A&amp;M</a> · <a href="/positions/2027-edge-defender-rankings">Edge Defender</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/245-dark.webp" data-backup="/img/teams/245.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-texas-a-m-prospects">Texas A&amp;M</a> · <a href="/positions/2027-edge-defender-rankings">Edge Defender</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Senior · #14</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-hnkwxh">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-5vsr9z">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #172</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Anto Saka: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-hnkwxh-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Anto Saka: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-5vsr9z-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#50</text><line class="bbh-grid" x1="49" x2="638" y1="90.67" y2="90.67" />
       <text class="bbh-axis" x="38" y="94.67" text-anchor="end">#100</text><line class="bbh-grid" x1="49" x2="638" y1="156.33" y2="156.33" />
       <text class="bbh-axis" x="38" y="160.33" text-anchor="end">#150</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#200</text><path class="bbh-area" fill="url(#bbh-hnkwxh-gradient)" d="M 49.00 76.22 L 236.41 94.61 L 263.18 77.53 L 557.68 153.71 L 584.45 165.53 L 611.23 157.65 L 638.00 185.23 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 76.22 L 236.41 94.61 L 263.18 77.53 L 557.68 153.71 L 584.45 165.53 L 611.23 157.65 L 638.00 185.23" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Jul 13</text><text class="bbh-axis" x="236.41" y="250" text-anchor="middle">Aug 31</text><text class="bbh-axis" x="450.59" y="250" text-anchor="middle">Oct 26</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#200</text><path class="bbh-area" fill="url(#bbh-5vsr9z-gradient)" d="M 49.00 76.22 L 228.26 94.61 L 253.87 77.53 L 535.57 153.71 L 561.17 165.53 L 586.78 157.65 L 612.39 185.23 L 638.00 185.23 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 76.22 L 228.26 94.61 L 253.87 77.53 L 535.57 153.71 L 561.17 165.53 L 586.78 157.65 L 612.39 185.23 L 638.00 185.23" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Jul 13</text><text class="bbh-axis" x="253.87" y="250" text-anchor="middle">Sep 7</text><text class="bbh-axis" x="433.13" y="250" text-anchor="middle">Oct 26</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of July 13, 2026; overall #89; position #8; 3 boards">
       <circle class="bbh-hit" cx="49.00" cy="76.22" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="76.22" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of August 31, 2026; overall #103; position #8; 5 boards">
-      <circle class="bbh-hit" cx="236.41" cy="94.61" r="10" />
-      <circle class="bbh-dot" cx="236.41" cy="94.61" r="4.3" />
+      <circle class="bbh-hit" cx="228.26" cy="94.61" r="10" />
+      <circle class="bbh-dot" cx="228.26" cy="94.61" r="4.3" />
     </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
     aria-label="Week of September 7, 2026; overall #90; position #8; 3 boards">
-      <circle class="bbh-hit" cx="263.18" cy="77.53" r="10" />
-      <circle class="bbh-dot" cx="263.18" cy="77.53" r="4.3" />
+      <circle class="bbh-hit" cx="253.87" cy="77.53" r="10" />
+      <circle class="bbh-dot" cx="253.87" cy="77.53" r="4.3" />
     </g><g class="bbh-point" data-point="3" tabindex="0" role="group"
     aria-label="Week of November 23, 2026; overall #148; position #9; 3 boards">
-      <circle class="bbh-hit" cx="557.68" cy="153.71" r="10" />
-      <circle class="bbh-dot" cx="557.68" cy="153.71" r="4.3" />
+      <circle class="bbh-hit" cx="535.57" cy="153.71" r="10" />
+      <circle class="bbh-dot" cx="535.57" cy="153.71" r="4.3" />
     </g><g class="bbh-point" data-point="4" tabindex="0" role="group"
     aria-label="Week of November 30, 2026; overall #157; position #9; 6 boards">
-      <circle class="bbh-hit" cx="584.45" cy="165.53" r="10" />
-      <circle class="bbh-dot" cx="584.45" cy="165.53" r="4.3" />
+      <circle class="bbh-hit" cx="561.17" cy="165.53" r="10" />
+      <circle class="bbh-dot" cx="561.17" cy="165.53" r="4.3" />
     </g><g class="bbh-point" data-point="5" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #151; position #8; 8 boards">
-      <circle class="bbh-hit" cx="611.23" cy="157.65" r="10" />
-      <circle class="bbh-dot" cx="611.23" cy="157.65" r="4.3" />
+      <circle class="bbh-hit" cx="586.78" cy="157.65" r="10" />
+      <circle class="bbh-dot" cx="586.78" cy="157.65" r="4.3" />
     </g><g class="bbh-point" data-point="6" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #172; position #8; 8 boards">
+      <circle class="bbh-hit" cx="612.39" cy="185.23" r="10" />
+      <circle class="bbh-dot" cx="612.39" cy="185.23" r="4.3" />
+    </g><g class="bbh-point" data-point="7" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #172; position #8; 8 boards">
       <circle class="bbh-hit" cx="638.00" cy="185.23" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="185.23" r="4.3" />
     </g></g>
@@ -129,7 +194,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 100.7</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(250.4 108.6)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(242.3 108.6)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">AUG 31, 2026</text>
@@ -137,7 +202,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 5 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 94.0</text>
-  </g><g class="bbh-tooltip" data-point="2" transform="translate(277.2 91.5)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(267.9 91.5)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">SEP 7, 2026</text>
@@ -145,7 +210,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 102.1</text>
-  </g><g class="bbh-tooltip" data-point="3" transform="translate(323.7 31.7)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="3" transform="translate(301.6 31.7)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">NOV 23, 2026</text>
@@ -153,7 +218,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #9 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 130.7</text>
-  </g><g class="bbh-tooltip" data-point="4" transform="translate(350.5 43.5)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="4" transform="translate(327.2 43.5)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">NOV 30, 2026</text>
@@ -161,7 +226,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #9 · 6 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 154.0</text>
-  </g><g class="bbh-tooltip" data-point="5" transform="translate(377.2 35.6)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="5" transform="translate(352.8 35.6)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 7, 2026</text>
@@ -169,7 +234,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 8 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 155.9</text>
-  </g><g class="bbh-tooltip" data-point="6" transform="translate(404.0 63.2)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="6" transform="translate(378.4 63.2)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -177,15 +242,24 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 8 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 166.5</text>
+  </g><g class="bbh-tooltip" data-point="7" transform="translate(404.0 63.2)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#172 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #8 · 8 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 166.4</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="4"]:hover) .bbh-tooltip[data-point="4"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="4"]:focus) .bbh-tooltip[data-point="4"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="5"]:hover) .bbh-tooltip[data-point="5"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="5"]:focus) .bbh-tooltip[data-point="5"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-hnkwxh"]:has(.bbh-point[data-point="6"]:hover) .bbh-tooltip[data-point="6"],.bbh[data-chart-id="bbh-hnkwxh"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="6"]:focus) .bbh-tooltip[data-point="6"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="4"]:hover) .bbh-tooltip[data-point="4"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="4"]:focus) .bbh-tooltip[data-point="4"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="5"]:hover) .bbh-tooltip[data-point="5"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="5"]:focus) .bbh-tooltip[data-point="5"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="6"]:hover) .bbh-tooltip[data-point="6"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="6"]:focus) .bbh-tooltip[data-point="6"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-5vsr9z"]:has(.bbh-point[data-point="7"]:hover) .bbh-tooltip[data-point="7"],.bbh[data-chart-id="bbh-5vsr9z"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="7"]:focus) .bbh-tooltip[data-point="7"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -196,7 +270,7 @@
 
             <div class="stat"><strong>6′ 4″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>255lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>255 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -208,18 +282,12 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Anto Saka plays edge defender for Texas A&amp;M and ranks No. 172 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Anto Saka ranks No. 8 among edge defenders. The average ranking across included analyst boards is 166.5.</p>
+        <p>When will Anto Saka get drafted? Anto Saka plays edge defender for Texas A&amp;M and ranks No. 172 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Anto Saka ranks No. 8 among edge defenders. The average ranking across included analyst boards is 166.4.</p>
 
         <p>Listed measurements: 6′ 4″ and 255 lb. Hometown: Baltimore, MD.</p>
 
         <p>Anto Saka was recruited by Northwestern as part of the 2022 recruiting class and was a 4-star prospect, ranked No. 257 overall. He attended high school in Towson, MD.</p>
 
-    </section>
-<section class="widget-card bb-player-section bb-player-analysis" aria-labelledby="consensus-analysis-heading">
-        <h2 id="consensus-analysis-heading">2027 NFL Draft consensus analysis</h2>
-        <div class="bb-player-metrics"><div class="bb-player-metric"><strong>No. 8 of 23</strong><span>2027 edge defenders listed</span></div><div class="bb-player-metric"><strong>-24 spots</strong><span>30-day ranking movement</span></div></div>
-        <p class="bb-player-insight">From Nov 29, 2026 to Dec 20, 2026, Anto Saka fell 24 spots, moving from <strong>No. 148 to No. 172</strong> in the overall consensus rankings.</p>
-        <p class="bb-player-disclaimer">Consensus rankings reflect BigBoard.cc's aggregation methodology. Changes can reflect new or updated boards, adjustments to the source set, and methodology—not necessarily changes in player performance. A ranking range is not a statistical confidence interval.</p>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="production-heading">
 
@@ -229,7 +297,7 @@
 
         <p>Across 4 seasons with statistics (2023–2026), the available box scores list 55 total tackles, 16 tackles for loss, and 12.5 sacks for Anto Saka.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">TFL</th><th scope="col">Sacks</th><th scope="col">QB HUR</th></tr></thead><tbody><tr><td>2023</td><td>Northwestern</td><td>13</td><td>5.5</td><td>5.5</td><td>1</td></tr><tr><td>2024</td><td>Northwestern</td><td>15</td><td>4.5</td><td>3.5</td><td>4</td></tr><tr><td>2025</td><td>Northwestern</td><td>13</td><td>4</td><td>3</td><td>2</td></tr><tr><td>2026</td><td>Texas A&amp;M</td><td>14</td><td>2</td><td>0.5</td><td>4</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>55</td><td>16</td><td>12.5</td><td>11</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">TFL</th><th scope="col">Sacks</th><th scope="col">QB HUR</th></tr></thead><tbody><tr><td>2023</td><td><img class="bb-photo-season" alt="" src="/img/teams/77-dark.webp" data-backup="/img/teams/77.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Northwestern</td><td>13</td><td>5.5</td><td>5.5</td><td>1</td></tr><tr><td>2024</td><td><img class="bb-photo-season" alt="" src="/img/teams/77-dark.webp" data-backup="/img/teams/77.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Northwestern</td><td>15</td><td>4.5</td><td>3.5</td><td>4</td></tr><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/77-dark.webp" data-backup="/img/teams/77.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Northwestern</td><td>13</td><td>4</td><td>3</td><td>2</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/245-dark.webp" data-backup="/img/teams/245.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Texas A&amp;M</td><td>14</td><td>2</td><td>0.5</td><td>4</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>55</td><td>16</td><td>12.5</td><td>11</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -256,19 +324,19 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 edge defenders</h2>
         <p><a href="/positions/2027-edge-defender-rankings">View full 2027 Edge Defender rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/kenyatta-jackson">Kenyatta Jackson<small>Ohio State · ED6 · No. 75 overall</small></a>
-<a href="/players/john-henry-daley">John Henry Daley<small>Michigan · ED7 · No. 84 overall</small></a>
-<a href="/players/marques-white">Marques White<small>SMU · ED9 · No. 263 overall</small></a>
-<a href="/players/darren-agu">Darren Agu<small>New Mexico · ED10 · No. 271 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/kenyatta-jackson"><img class="bb-photo-peer" alt="" src="/img/players/5081821.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Kenyatta Jackson<small>Ohio State · ED6 · No. 75 overall</small></span></a>
+<a class="bb-related" href="/players/john-henry-daley"><img class="bb-photo-peer" alt="" src="/img/players/5160962.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>John Henry Daley<small>Michigan · ED7 · No. 84 overall</small></span></a>
+<a class="bb-related" href="/players/marques-white"><img class="bb-photo-peer" alt="" src="/img/players/4571284.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Marques White<small>SMU · ED9 · No. 267 overall</small></span></a>
+<a class="bb-related" href="/players/darren-agu"><img class="bb-photo-peer" alt="" src="/img/players/4807124.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Darren Agu<small>New Mexico · ED10 · No. 269 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Texas A&amp;M</h2>
         <p><a href="/schools/2027-texas-a-m-prospects">View all Texas A&amp;M NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Texas A&amp;M"><a href="/players/mario-craver">Mario Craver<small>Texas A&amp;M · WR15 · No. 89 overall</small></a>
-<a href="/players/dj-hicks">DJ Hicks<small>Texas A&amp;M · DT42 · No. 250 overall</small></a>
-<a href="/players/wilkin-formby">Wilkin Formby<small>Texas A&amp;M · OL53 · No. 331 overall</small></a>
-<a href="/players/isaiah-horton">Isaiah Horton<small>Texas A&amp;M · WR45 · No. 371 overall</small></a>
-<a href="/players/dezz-ricks">Dezz Ricks<small>Texas A&amp;M · CB69 · No. 399 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Texas A&amp;M"><a class="bb-related" href="/players/mario-craver"><img class="bb-photo-peer" alt="" src="/img/players/5079345.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Mario Craver<small>Texas A&amp;M · WR15 · No. 89 overall</small></span></a>
+<a class="bb-related" href="/players/dj-hicks"><img class="bb-photo-peer" alt="" src="/img/players/5160111.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>DJ Hicks<small>Texas A&amp;M · DT42 · No. 250 overall</small></span></a>
+<a class="bb-related" href="/players/wilkin-formby"><img class="bb-photo-peer" alt="" src="/img/players/4899475.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Wilkin Formby<small>Texas A&amp;M · OL53 · No. 330 overall</small></span></a>
+<a class="bb-related" href="/players/isaiah-horton"><img class="bb-photo-peer" alt="" src="/img/players/4685383.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Isaiah Horton<small>Texas A&amp;M · WR45 · No. 371 overall</small></span></a>
+<a class="bb-related" href="/players/dezz-ricks"><img class="bb-photo-peer" alt="" src="/img/players/5079656.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Dezz Ricks<small>Texas A&amp;M · CB69 · No. 399 overall</small></span></a></nav>
     </section>
 
     </div>

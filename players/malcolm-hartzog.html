@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/malcolm-hartzog#webpage","name":"Malcolm Hartzog (Arizona S) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/malcolm-hartzog","description":"Malcolm Hartzog: 2027 NFL Draft Safety prospect from Arizona; No. 538 overall in the consensus; No. 28 at S; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/malcolm-hartzog#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/malcolm-hartzog#player","name":"Malcolm Hartzog","affiliation":{"@type":"CollegeOrUniversity","name":"Arizona"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Safety Rankings","item":"https://bigboard.cc/positions/2027-safety-rankings"},{"@type":"ListItem","position":3,"name":"Malcolm Hartzog","item":"https://bigboard.cc/players/malcolm-hartzog"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,30 +132,37 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/12-dark.webp" data-backup="/img/teams/12.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/4910223.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Malcolm Hartzog</h1>
 
-            <p class="player-sub"><a href="/schools/2027-arizona-prospects">Arizona</a> · <a href="/positions/2027-safety-rankings">Safety</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/12-dark.webp" data-backup="/img/teams/12.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-arizona-prospects">Arizona</a> · <a href="/positions/2027-safety-rankings">Safety</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Senior · #15</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-3vcot3">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-1r4ol4p">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #538</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Malcolm Hartzog: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-3vcot3-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Malcolm Hartzog: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-1r4ol4p-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#535</text><line class="bbh-grid" x1="49" x2="638" y1="90.67" y2="90.67" />
       <text class="bbh-axis" x="38" y="94.67" text-anchor="end">#540</text><line class="bbh-grid" x1="49" x2="638" y1="156.33" y2="156.33" />
       <text class="bbh-axis" x="38" y="160.33" text-anchor="end">#545</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#550</text><path class="bbh-area" fill="url(#bbh-3vcot3-gradient)" d="M 49.00 169.47 L 638.00 64.40 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 169.47 L 638.00 64.40" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Dec 7</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#550</text><path class="bbh-area" fill="url(#bbh-1r4ol4p-gradient)" d="M 49.00 169.47 L 343.50 64.40 L 638.00 64.40 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 169.47 L 343.50 64.40 L 638.00 64.40" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Dec 7</text><text class="bbh-axis" x="343.50" y="250" text-anchor="middle">Dec 14</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #546; position #29; 3 boards">
       <circle class="bbh-hit" cx="49.00" cy="169.47" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="169.47" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #538; position #28; 3 boards">
+      <circle class="bbh-hit" cx="343.50" cy="64.40" r="10" />
+      <circle class="bbh-dot" cx="343.50" cy="64.40" r="4.3" />
+    </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #538; position #28; 3 boards">
       <circle class="bbh-hit" cx="638.00" cy="64.40" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="64.40" r="4.3" />
     </g></g>
@@ -109,7 +174,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #29 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 590.3</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(404.0 78.4)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(357.5 78.4)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -117,10 +182,19 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #28 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 577.7</text>
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(404.0 78.4)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#538 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #28 · 3 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 577.4</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-3vcot3"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-3vcot3"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-3vcot3"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-3vcot3"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-1r4ol4p"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-1r4ol4p"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1r4ol4p"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-1r4ol4p"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1r4ol4p"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-1r4ol4p"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -131,7 +205,7 @@
 
             <div class="stat"><strong>5′ 8″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>190lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>190 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -143,7 +217,7 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Malcolm Hartzog plays safety for Arizona and ranks No. 538 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Malcolm Hartzog ranks No. 28 among safeties. The average ranking across included analyst boards is 577.7.</p>
+        <p>When will Malcolm Hartzog get drafted? Malcolm Hartzog plays safety for Arizona and ranks No. 538 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Malcolm Hartzog ranks No. 28 among safeties. The average ranking across included analyst boards is 577.4.</p>
 
         <p>Listed measurements: 5′ 8″ and 190 lb. Hometown: Silver Creek, MS.</p>
 
@@ -158,7 +232,7 @@
 
         <p>Across 5 seasons with statistics (2022–2026), the available box scores list 148 total tackles, 8 interceptions, and 15 passes defended for Malcolm Hartzog.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2022</td><td>Nebraska</td><td>22</td><td>3</td><td>2</td><td>1</td></tr><tr><td>2023</td><td>Nebraska</td><td>40</td><td>—</td><td>6</td><td>1.5</td></tr><tr><td>2024</td><td>Nebraska</td><td>45</td><td>4</td><td>4</td><td>2</td></tr><tr><td>2025</td><td>Nebraska</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>2026</td><td>Arizona</td><td>40</td><td>—</td><td>2</td><td>2.5</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>148</td><td>8</td><td>15</td><td>7</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2022</td><td><img class="bb-photo-season" alt="" src="/img/teams/158-dark.webp" data-backup="/img/teams/158.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Nebraska</td><td>22</td><td>3</td><td>2</td><td>1</td></tr><tr><td>2023</td><td><img class="bb-photo-season" alt="" src="/img/teams/158-dark.webp" data-backup="/img/teams/158.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Nebraska</td><td>40</td><td>—</td><td>6</td><td>1.5</td></tr><tr><td>2024</td><td><img class="bb-photo-season" alt="" src="/img/teams/158-dark.webp" data-backup="/img/teams/158.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Nebraska</td><td>45</td><td>4</td><td>4</td><td>2</td></tr><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/158-dark.webp" data-backup="/img/teams/158.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Nebraska</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/12-dark.webp" data-backup="/img/teams/12.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Arizona</td><td>40</td><td>—</td><td>2</td><td>2.5</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>148</td><td>8</td><td>15</td><td>7</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -185,17 +259,17 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 safeties</h2>
         <p><a href="/positions/2027-safety-rankings">View full 2027 Safety rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/king-mack">King Mack<small>NC State · S24 · No. 497 overall</small></a>
-<a href="/players/sharif-denson">Sharif Denson<small>Ole Miss · S25 · No. 508 overall</small></a>
-<a href="/players/jamel-johnson">Jamel Johnson<small>TCU · S26 · No. 509 overall</small></a>
-<a href="/players/joenel-aguero">Joenel Aguero<small>Ole Miss · S27 · No. 525 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/king-mack"><img class="bb-photo-peer" alt="" src="/img/players/4870877.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>King Mack<small>NC State · S24 · No. 499 overall</small></span></a>
+<a class="bb-related" href="/players/jamel-johnson"><img class="bb-photo-peer" alt="" src="/img/players/4870854.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jamel Johnson<small>TCU · S25 · No. 509 overall</small></span></a>
+<a class="bb-related" href="/players/sharif-denson"><img class="bb-photo-peer" alt="" src="/img/players/4870700.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Sharif Denson<small>Ole Miss · S26 · No. 510 overall</small></span></a>
+<a class="bb-related" href="/players/joenel-aguero"><img class="bb-photo-peer" alt="" src="/img/players/4870588.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Joenel Aguero<small>Ole Miss · S27 · No. 525 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Arizona</h2>
         <p><a href="/schools/2027-arizona-prospects">View all Arizona NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Arizona"><a href="/players/jayvion-cole">JayVion Cole<small>Arizona · CB39 · No. 231 overall</small></a>
-<a href="/players/noah-fifita">Noah Fifita<small>Arizona · QB21 · No. 489 overall</small></a>
-<a href="/players/alexander-doost">Alexander Doost<small>Arizona · OL93 · No. 535 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Arizona"><a class="bb-related" href="/players/jayvion-cole"><img class="bb-photo-peer" alt="" src="/img/players/5083142.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>JayVion Cole<small>Arizona · CB39 · No. 231 overall</small></span></a>
+<a class="bb-related" href="/players/noah-fifita"><img class="bb-photo-peer" alt="" src="/img/players/4801717.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Noah Fifita<small>Arizona · QB21 · No. 489 overall</small></span></a>
+<a class="bb-related" href="/players/alexander-doost"><img class="bb-photo-peer" alt="" src="/img/players/4921408.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Alexander Doost<small>Arizona · OL93 · No. 534 overall</small></span></a></nav>
     </section>
 
     </div>

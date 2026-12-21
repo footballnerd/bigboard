@@ -50,6 +50,64 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bigboard.cc/#website","name":"BigBoard.cc","url":"https://bigboard.cc/"},{"@type":"WebPage","@id":"https://bigboard.cc/players/jett-jefferson#webpage","name":"Jett Jefferson (Mississippi State CB) | 2027 NFL Draft Stats & Rankings | BigBoard.cc","url":"https://bigboard.cc/players/jett-jefferson","description":"Jett Jefferson: 2027 NFL Draft Cornerback prospect from Mississippi State; No. 95 overall in the consensus; No. 16 at CB; college stats and trends.","dateModified":"2026-12-20T00:00:00.000Z","mainEntity":{"@id":"https://bigboard.cc/players/jett-jefferson#player"},"isPartOf":{"@id":"https://bigboard.cc/#website"}},{"@type":"Person","@id":"https://bigboard.cc/players/jett-jefferson#player","name":"Jett Jefferson","affiliation":{"@type":"CollegeOrUniversity","name":"Mississippi State"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Consensus Big Board","item":"https://bigboard.cc/"},{"@type":"ListItem","position":2,"name":"2027 Cornerback Rankings","item":"https://bigboard.cc/positions/2027-cornerback-rankings"},{"@type":"ListItem","position":3,"name":"Jett Jefferson","item":"https://bigboard.cc/players/jett-jefferson"}]}]}</script>
 
+    <style>
+.section-head.bb-identity{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;gap:18px;overflow:hidden;text-align:left}
+.bb-identity .bb-copy{min-width:0;overflow-wrap:anywhere;text-align:left}
+.bb-identity .widget-header,.bb-identity .player-sub{text-align:left;margin:0}
+.bb-identity .player-sub{margin-top:6px;display:block}
+.bb-identity .bb-photo-face{flex:none;width:145px;height:145px;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%);-webkit-mask-image:linear-gradient(to bottom,#000 63%,rgba(0,0,0,.78) 75%,transparent 89%)}
+.bb-identity .bb-photo-mark{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:180px;height:180px;object-fit:contain;opacity:.05;pointer-events:none;z-index:-1}
+.bb-identity .bb-photo-logo,.bb-photo-season{display:inline-block;vertical-align:middle;object-fit:contain;width:28px;height:28px;margin-right:7px}
+img.bb-photo-season{width:19px;height:19px}
+.bb-player-links a.bb-related{display:flex;align-items:center;gap:10px;min-width:0}
+.bb-related span{min-width:0;overflow-wrap:anywhere}
+.bb-related small{display:block}
+.bb-related .bb-photo-peer{flex:none;width:42px;height:42px;object-fit:contain}
+@media(max-width:640px){
+.section-head.bb-identity{gap:10px;flex-direction:row;flex-wrap:nowrap}
+.bb-identity .bb-photo-face{width:95px;height:95px}
+.bb-identity .bb-photo-mark{display:none}
+.bb-identity .bb-photo-logo{width:22px;height:22px;margin-right:5px}
+.bb-identity .widget-header{font-size:clamp(1.3rem,6vw,1.75rem)}
+}
+/* Keep the SVG hit targets and keyboard focus intact. A single week has no line. */
+.player-profile .trend-chart .bbh-point:not(:only-child) .bbh-dot{opacity:0;pointer-events:none}
+.player-profile .trend-chart .bbh-point:not(:only-child):is(:hover,:focus,:active) .bbh-dot{opacity:1}
+/* Keep these overrides local to full player profiles. */
+.player-profile .bb-identity .player-sub,
+.player-profile .bb-identity .player-sub a{color:#d1d2d7}
+.player-profile .bb-identity .player-sub a:hover{color:#fff;text-decoration:underline}
+.bb-roster{white-space:nowrap}
+.player-profile .trend-chart .bbh-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.player-profile .trend-chart .bbh-current{width:auto;margin-left:auto;white-space:nowrap}
+.player-profile .quick-stats-2 .stat span{color:#a9abb4}
+@media(min-width:768px){
+  .player-profile .hero .quick-stats-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player-profile .trend-chart .bbh-svg[viewBox]{aspect-ratio:var(--profile-ratio,auto);height:auto;width:100%}
+  /* Restore label proportions and round markers after shortening the plot. */
+  .player-profile .bbh-svg[style*="--profile-ratio"] :is(text,circle){transform-box:fill-box;transform-origin:center;scale:1 1.25}
+}
+@media(max-width:640px){
+  .bb-identity .bb-roster{display:block;margin-top:3px;font-size:.88em}
+  .bb-identity .bb-roster-separator{display:none}
+  .player-profile .trend-chart .bbh-heading{font-size:.81rem}
+}
+@media(max-width:760px){
+  .player-profile .trend-chart .bbh-current{display:block;text-align:right;flex:0 0 auto}
+  .player-profile .trend-chart .bbh-head{width:100%;box-sizing:border-box}
+  /* The chart uses a 660-unit viewBox. Leave room for three-digit ranks. */
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:17px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    transform-box:fill-box;transform-origin:right center;transform:translateX(5px) scaleX(.94)
+  }
+}
+@media(max-width:500px){
+  .player-profile .trend-chart .bbh-svg .bbh-axis{font-size:22px}
+  .player-profile .trend-chart .bbh-svg .bbh-grid + text.bbh-axis{
+    font-size:20px;transform:translateX(5px) scaleX(.86)
+  }
+}
+</style>
 </head>
 
 <body>
@@ -74,39 +132,46 @@
 
     <section class="hero"><div class="player-shell"><div class="widget-card">
 
-        <div class="section-head"><div>
+        <div class="section-head bb-identity">
+            <img class="bb-photo-mark" alt="" src="/img/teams/344-dark.webp" data-backup="/img/teams/344.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">
+            <img class="bb-photo-face" alt="" src="/img/players/5294647.webp" loading="eager" decoding="async" onerror="this.remove()">
+            <div class="bb-copy">
 
             <h1 class="widget-header">Jett Jefferson</h1>
 
-            <p class="player-sub"><a href="/schools/2027-mississippi-state-prospects">Mississippi State</a> · <a href="/positions/2027-cornerback-rankings">Cornerback</a></p>
+            <p class="player-sub"><img class="bb-photo-logo" alt="" src="/img/teams/344-dark.webp" data-backup="/img/teams/344.webp" loading="eager" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()"><a href="/schools/2027-mississippi-state-prospects">Mississippi State</a> · <a href="/positions/2027-cornerback-rankings">Cornerback</a><span class="bb-roster"><span class="bb-roster-separator"> · </span>Junior · #20</span></p>
 
         </div></div>
 
-        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-6bd7cm">
+        <div class="trend-chart"><figure class="bbh" data-chart-id="bbh-1tkp3o8">
     <figcaption class="bbh-head"><span class="bbh-heading">Overall ranking history</span><span class="bbh-current">Latest #95</span></figcaption>
-    <div class="bbh-canvas"><svg class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Jett Jefferson: weekly overall NFL Draft ranking, with number one highest">
-    <defs><linearGradient id="bbh-6bd7cm-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
-    <text class="bbh-axis-label" x="49" y="15">OVERALL RANK</text>
+    <div class="bbh-canvas"><svg preserveAspectRatio="none" style="--profile-ratio:660 / 222.4" class="bbh-svg" viewBox="0 0 660 278" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Jett Jefferson: weekly overall NFL Draft ranking, with number one highest">
+    <defs><linearGradient id="bbh-1tkp3o8-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff344f" stop-opacity=".32"/><stop offset="100%" stop-color="#ff344f" stop-opacity="0"/></linearGradient></defs>
+    
     <line class="bbh-grid" x1="49" x2="638" y1="25.00" y2="25.00" />
       <text class="bbh-axis" x="38" y="29.00" text-anchor="end">#40</text><line class="bbh-grid" x1="49" x2="638" y1="74.25" y2="74.25" />
       <text class="bbh-axis" x="38" y="78.25" text-anchor="end">#60</text><line class="bbh-grid" x1="49" x2="638" y1="123.50" y2="123.50" />
       <text class="bbh-axis" x="38" y="127.50" text-anchor="end">#80</text><line class="bbh-grid" x1="49" x2="638" y1="172.75" y2="172.75" />
       <text class="bbh-axis" x="38" y="176.75" text-anchor="end">#100</text><line class="bbh-grid" x1="49" x2="638" y1="222.00" y2="222.00" />
-      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#120</text><path class="bbh-area" fill="url(#bbh-6bd7cm-gradient)" d="M 49.00 98.88 L 402.40 81.64 L 520.20 138.27 L 638.00 160.44 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 98.88 L 402.40 81.64 L 520.20 138.27 L 638.00 160.44" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Nov 9</text><text class="bbh-axis" x="284.60" y="250" text-anchor="middle">Nov 23</text><text class="bbh-axis" x="402.40" y="250" text-anchor="middle">Nov 30</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 14</text>
+      <text class="bbh-axis" x="38" y="226.00" text-anchor="end">#120</text><path class="bbh-area" fill="url(#bbh-1tkp3o8-gradient)" d="M 49.00 98.88 L 343.50 81.64 L 441.67 138.27 L 539.83 160.44 L 638.00 160.44 L 638.00 222 L 49.00 222 Z" /><path class="bbh-path" d="M 49.00 98.88 L 343.50 81.64 L 441.67 138.27 L 539.83 160.44 L 638.00 160.44" /><text class="bbh-axis" x="49.00" y="250" text-anchor="start">Nov 9</text><text class="bbh-axis" x="245.33" y="250" text-anchor="middle">Nov 23</text><text class="bbh-axis" x="441.67" y="250" text-anchor="middle">Dec 7</text><text class="bbh-axis" x="638.00" y="250" text-anchor="end">Dec 21</text>
     <g class="bbh-points"><g class="bbh-point" data-point="0" tabindex="0" role="group"
     aria-label="Week of November 9, 2026; overall #70; position #10; 3 boards">
       <circle class="bbh-hit" cx="49.00" cy="98.88" r="10" />
       <circle class="bbh-dot" cx="49.00" cy="98.88" r="4.3" />
     </g><g class="bbh-point" data-point="1" tabindex="0" role="group"
     aria-label="Week of November 30, 2026; overall #63; position #10; 7 boards">
-      <circle class="bbh-hit" cx="402.40" cy="81.64" r="10" />
-      <circle class="bbh-dot" cx="402.40" cy="81.64" r="4.3" />
+      <circle class="bbh-hit" cx="343.50" cy="81.64" r="10" />
+      <circle class="bbh-dot" cx="343.50" cy="81.64" r="4.3" />
     </g><g class="bbh-point" data-point="2" tabindex="0" role="group"
     aria-label="Week of December 7, 2026; overall #86; position #15; 10 boards">
-      <circle class="bbh-hit" cx="520.20" cy="138.27" r="10" />
-      <circle class="bbh-dot" cx="520.20" cy="138.27" r="4.3" />
+      <circle class="bbh-hit" cx="441.67" cy="138.27" r="10" />
+      <circle class="bbh-dot" cx="441.67" cy="138.27" r="4.3" />
     </g><g class="bbh-point" data-point="3" tabindex="0" role="group"
     aria-label="Week of December 14, 2026; overall #95; position #16; 9 boards">
+      <circle class="bbh-hit" cx="539.83" cy="160.44" r="10" />
+      <circle class="bbh-dot" cx="539.83" cy="160.44" r="4.3" />
+    </g><g class="bbh-point" data-point="4" tabindex="0" role="group"
+    aria-label="Week of December 21, 2026; overall #95; position #16; 9 boards">
       <circle class="bbh-hit" cx="638.00" cy="160.44" r="10" />
       <circle class="bbh-dot" cx="638.00" cy="160.44" r="4.3" />
     </g></g>
@@ -118,7 +183,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #10 · 3 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 64.8</text>
-  </g><g class="bbh-tooltip" data-point="1" transform="translate(416.4 95.6)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="1" transform="translate(357.5 95.6)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">NOV 30, 2026</text>
@@ -126,7 +191,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #10 · 7 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 66.8</text>
-  </g><g class="bbh-tooltip" data-point="2" transform="translate(286.2 16.3)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="2" transform="translate(207.7 16.3)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 7, 2026</text>
@@ -134,7 +199,7 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #15 · 10 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 92.5</text>
-  </g><g class="bbh-tooltip" data-point="3" transform="translate(404.0 38.4)" aria-hidden="true">
+  </g><g class="bbh-tooltip" data-point="3" transform="translate(305.8 38.4)" aria-hidden="true">
     <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
     <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
     <text class="bbh-tooltip-date" x="14" y="20">DEC 14, 2026</text>
@@ -142,12 +207,21 @@
     <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
     <text class="bbh-tooltip-detail" x="14" y="78">Position #16 · 9 boards</text>
     <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 95.7</text>
+  </g><g class="bbh-tooltip" data-point="4" transform="translate(404.0 38.4)" aria-hidden="true">
+    <rect class="bbh-tooltip-bg" width="220" height="108" rx="9" />
+    <rect class="bbh-tooltip-accent" x="0" y="0" width="3" height="108" rx="1.5" />
+    <text class="bbh-tooltip-date" x="14" y="20">DEC 21, 2026</text>
+    <text class="bbh-tooltip-rank" x="14" y="48">#95 overall</text>
+    <line class="bbh-tooltip-divider" x1="14" x2="206" y1="60" y2="60" />
+    <text class="bbh-tooltip-detail" x="14" y="78">Position #16 · 9 boards</text>
+    <text class="bbh-tooltip-average" x="14" y="96">Average source rank: 95.6</text>
   </g></g>
   </svg></div>
-    <style>.bbh[data-chart-id="bbh-6bd7cm"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-6bd7cm"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-6bd7cm"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-6bd7cm"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-6bd7cm"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-6bd7cm"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
-.bbh[data-chart-id="bbh-6bd7cm"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-6bd7cm"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}</style>
+    <style>.bbh[data-chart-id="bbh-1tkp3o8"]:has(.bbh-point[data-point="0"]:hover) .bbh-tooltip[data-point="0"],.bbh[data-chart-id="bbh-1tkp3o8"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="0"]:focus) .bbh-tooltip[data-point="0"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1tkp3o8"]:has(.bbh-point[data-point="1"]:hover) .bbh-tooltip[data-point="1"],.bbh[data-chart-id="bbh-1tkp3o8"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="1"]:focus) .bbh-tooltip[data-point="1"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1tkp3o8"]:has(.bbh-point[data-point="2"]:hover) .bbh-tooltip[data-point="2"],.bbh[data-chart-id="bbh-1tkp3o8"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="2"]:focus) .bbh-tooltip[data-point="2"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1tkp3o8"]:has(.bbh-point[data-point="3"]:hover) .bbh-tooltip[data-point="3"],.bbh[data-chart-id="bbh-1tkp3o8"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="3"]:focus) .bbh-tooltip[data-point="3"]{opacity:1;visibility:visible}
+.bbh[data-chart-id="bbh-1tkp3o8"]:has(.bbh-point[data-point="4"]:hover) .bbh-tooltip[data-point="4"],.bbh[data-chart-id="bbh-1tkp3o8"]:not(:has(.bbh-point:hover)):has(.bbh-point[data-point="4"]:focus) .bbh-tooltip[data-point="4"]{opacity:1;visibility:visible}</style>
   </figure></div>
 
         <div class="quick-stats-2">
@@ -158,7 +232,7 @@
 
             <div class="stat"><strong>6′ 1″</strong><span>Height</span></div>
 
-            <div class="stat"><strong>200lb</strong><span>Weight</span></div>
+            <div class="stat"><strong>200 lb</strong><span>Weight</span></div>
 
         </div>
 
@@ -170,18 +244,12 @@
 
         <h2 id="overview-heading">Player bio</h2>
 
-        <p>Jett Jefferson plays cornerback for Mississippi State and ranks No. 95 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Jett Jefferson ranks No. 16 among cornerbacks. The average ranking across included analyst boards is 95.7.</p>
+        <p>When will Jett Jefferson get drafted? Jett Jefferson plays cornerback for Mississippi State and ranks No. 95 overall on BigBoard.cc's 2027 NFL Draft consensus big board. Jett Jefferson ranks No. 16 among cornerbacks. The average ranking across included analyst boards is 95.6.</p>
 
         <p>Listed measurements: 6′ 1″ and 200 lb. Hometown: Tylertown, MS.</p>
 
         <p>Jett Jefferson was recruited by Mississippi State as part of the 2025 recruiting class and was a 3-star prospect, ranked No. 34 overall. He attended East Central C.C..</p>
 
-    </section>
-<section class="widget-card bb-player-section bb-player-analysis" aria-labelledby="consensus-analysis-heading">
-        <h2 id="consensus-analysis-heading">2027 NFL Draft consensus analysis</h2>
-        <div class="bb-player-metrics"><div class="bb-player-metric"><strong>No. 16 of 91</strong><span>2027 cornerbacks listed</span></div><div class="bb-player-metric"><strong>-25 spots</strong><span>30-day ranking movement</span></div></div>
-        <p class="bb-player-insight">From Nov 15, 2026 to Dec 20, 2026, Jett Jefferson fell 25 spots, moving from <strong>No. 70 to No. 95</strong> in the overall consensus rankings.</p>
-        <p class="bb-player-disclaimer">Consensus rankings reflect BigBoard.cc's aggregation methodology. Changes can reflect new or updated boards, adjustments to the source set, and methodology—not necessarily changes in player performance. A ranking range is not a statistical confidence interval.</p>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="production-heading">
 
@@ -191,7 +259,7 @@
 
         <p>Across 2 seasons with statistics (2025–2026), the available box scores list 68 total tackles and 10 passes defended for Jett Jefferson.</p>
 
-        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2025</td><td>Mississippi State</td><td>7</td><td>—</td><td>0</td><td>0</td></tr><tr><td>2026</td><td>Mississippi State</td><td>61</td><td>—</td><td>10</td><td>1</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>68</td><td>—</td><td>10</td><td>1</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
+        <div class="bb-player-table-wrap"><table class="bb-player-table"><thead><tr><th scope="col">Season</th><th scope="col">School</th><th scope="col">TOT TKL</th><th scope="col">INT</th><th scope="col">Passes defended</th><th scope="col">TFL</th></tr></thead><tbody><tr><td>2025</td><td><img class="bb-photo-season" alt="" src="/img/teams/344-dark.webp" data-backup="/img/teams/344.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Mississippi State</td><td>7</td><td>—</td><td>0</td><td>0</td></tr><tr><td>2026</td><td><img class="bb-photo-season" alt="" src="/img/teams/344-dark.webp" data-backup="/img/teams/344.webp" loading="lazy" decoding="async" onerror="if(this.dataset.backup){this.src=this.dataset.backup;delete this.dataset.backup}else this.remove()">Mississippi State</td><td>61</td><td>—</td><td>10</td><td>1</td></tr></tbody><tfoot><tr><td>Total</td><td>—</td><td>68</td><td>—</td><td>10</td><td>1</td></tr></tfoot></table></div><p class="bb-player-disclaimer">College box-score statistics are reported as provided by the source. Missing values are not assumed to be zero. Totals combine reported seasons only; missing values are not assumed to be zero.</p>
 
         
 
@@ -214,18 +282,18 @@
 <section class="widget-card bb-player-section" aria-labelledby="peers-heading">
         <h2 id="peers-heading">Compare 2027 cornerbacks</h2>
         <p><a href="/positions/2027-cornerback-rankings">View full 2027 Cornerback rankings</a>.</p>
-        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a href="/players/jyaire-hill">Jyaire Hill<small>Michigan · CB14 · No. 86 overall</small></a>
-<a href="/players/brice-pollock">Brice Pollock<small>Texas Tech · CB15 · No. 92 overall</small></a>
-<a href="/players/andrew-marshall">Andrew Marshall<small>Nebraska · CB17 · No. 99 overall</small></a>
-<a href="/players/zach-lutmer">Zach Lutmer<small>Iowa · CB18 · No. 100 overall</small></a></nav>
+        <p>Compare prospects ranked nearby at the same position on the consensus board.</p><nav class="bb-player-links" aria-label="Related prospect profiles"><a class="bb-related" href="/players/jyaire-hill"><img class="bb-photo-peer" alt="" src="/img/players/4918449.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jyaire Hill<small>Michigan · CB14 · No. 86 overall</small></span></a>
+<a class="bb-related" href="/players/brice-pollock"><img class="bb-photo-peer" alt="" src="/img/players/5075540.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Brice Pollock<small>Texas Tech · CB15 · No. 90 overall</small></span></a>
+<a class="bb-related" href="/players/andrew-marshall"><img class="bb-photo-peer" alt="" src="/img/players/5165110.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Andrew Marshall<small>Nebraska · CB17 · No. 99 overall</small></span></a>
+<a class="bb-related" href="/players/zach-lutmer"><img class="bb-photo-peer" alt="" src="/img/players/5067875.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Zach Lutmer<small>Iowa · CB18 · No. 100 overall</small></span></a></nav>
     </section>
 <section class="widget-card bb-player-section" aria-labelledby="school-prospects-heading">
         <h2 id="school-prospects-heading">2027 NFL Draft prospects from Mississippi State</h2>
         <p><a href="/schools/2027-mississippi-state-prospects">View all Mississippi State NFL Draft prospects</a>.</p>
-        <nav class="bb-player-links" aria-label="Other ranked prospects from Mississippi State"><a href="/players/kelley-jones">Kelley Jones<small>Mississippi State · CB5 · No. 25 overall</small></a>
-<a href="/players/will-whitson">Will Whitson<small>Mississippi State · DT38 · No. 230 overall</small></a>
-<a href="/players/anthony-evans">Anthony Evans<small>Mississippi State · WR39 · No. 311 overall</small></a>
-<a href="/players/jaray-bledsoe">Jaray Bledsoe<small>Mississippi State · DT64 · No. 400 overall</small></a></nav>
+        <nav class="bb-player-links" aria-label="Other ranked prospects from Mississippi State"><a class="bb-related" href="/players/kelley-jones"><img class="bb-photo-peer" alt="" src="/img/players/5076950.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Kelley Jones<small>Mississippi State · CB5 · No. 26 overall</small></span></a>
+<a class="bb-related" href="/players/will-whitson"><img class="bb-photo-peer" alt="" src="/img/players/4251322.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Will Whitson<small>Mississippi State · DT38 · No. 230 overall</small></span></a>
+<a class="bb-related" href="/players/anthony-evans"><img class="bb-photo-peer" alt="" src="/img/players/4907671.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Anthony Evans<small>Mississippi State · WR40 · No. 314 overall</small></span></a>
+<a class="bb-related" href="/players/jaray-bledsoe"><img class="bb-photo-peer" alt="" src="/img/players/4717429.webp" loading="lazy" decoding="async" onerror="this.remove()"><span>Jaray Bledsoe<small>Mississippi State · DT64 · No. 401 overall</small></span></a></nav>
     </section>
 
     </div>
