@@ -2074,3 +2074,25 @@ img.bb-photo-season {
     transition: none;
   }
 }
+
+/* Source share buttons — append to styles.css */
+.sources-page .source-share-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sources-page .source-share-button {
+  flex: 0 0 32px;
+  text-decoration: none;
+}
+
+.sources-page .source-share-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sources-page .source-share-button:disabled:hover {
+  color: var(--muted);
+}
+
