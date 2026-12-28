@@ -465,7 +465,7 @@ function boardSharing() {
             : `Top ${kind === 'risers' ? 'Risers' : 'Fallers'}${scope !== 'Overall' ? ' · ' + scope : ''}`;
 
         const heading = `🏈 2027 NFL Draft\n\n${title}`;
-        const url = versionedShareURL('https://bigboard.cc' + path).href;
+        const url = 'https://bigboard.cc' + path;
         const limit = platform === 'x' ? 280 : 300;
 
         // Include positions only on the overall rankings page.
