@@ -22,7 +22,7 @@ function versionedShareURL(href) {
 async function playerLinks(){
     document.addEventListener('click', async(e) => {
         const row = e.target.closest('.player-row');
-        if (!row || e.target.closest('.share-cell, .player-share-button')) return;
+        if (!row || e.target.closest('.share-cell, .share-button')) return;
         e.preventDefault();
         // Create widget
         await createWidget();
@@ -256,7 +256,7 @@ function playerSharing() {
     }
 
     document.addEventListener('click', async event => {
-        const button = event.target.closest('.player-share-button');
+        const button = event.target.closest('.share-button');
         if (button) {
             event.stopPropagation();
             if (activeButton === button) {
@@ -384,7 +384,7 @@ function boardSharing() {
         const rows = mobile.length ? mobile :
             Array.from(document.querySelectorAll('#boardBody > .player-row')).filter(visible);
         return rows.map(row => {
-            const data = row.querySelector('.player-share-button')?.dataset;
+            const data = row.querySelector('.share-button')?.dataset;
             if (!data || !data.shareName) return null;
             const raw = data.shareTrend;
             const trend = raw == null || raw.trim() === '' ? NaN : Number(raw);

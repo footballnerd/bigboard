@@ -1264,7 +1264,7 @@ tbody tr:hover td:first-child {
 }
 
 /* Sharing */
-.player-share-button {
+.share-button {
   border-radius: 6px;
   background: none;
   color: var(--muted);
@@ -1279,8 +1279,8 @@ tbody tr:hover td:first-child {
   padding: 0;
 }
 
-.player-share-button:hover,
-.player-share-button[aria-expanded="true"] {
+.share-button:hover,
+.share-button[aria-expanded="true"] {
   color: var(--text);
 }
 
@@ -1330,18 +1330,20 @@ tbody tr:hover td:first-child {
   background: var(--panel);
 }
 
-.player-share-button:focus-visible,
+.share-button:focus-visible,
 .player-share-option:focus-visible,
-.board-share-button:focus-visible {
+.board-share-button:focus-visible,
+.source-share-button:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 2px;
 }
 
-.player-share-button svg {
+.share-button svg {
   display: block;
 }
 
-.board-share-button {
+.board-share-button,
+.source-share-button {
   grid-area: share;
   justify-self: end;
   display: inline-flex;
@@ -1358,11 +1360,13 @@ tbody tr:hover td:first-child {
 }
 
 .board-share-button:hover,
-.board-share-button[aria-expanded="true"] {
+.source-share-button:hover
+[aria-expanded="true"] {
   color: var(--text);
 }
 
-.board-share-button:focus-visible {
+.board-share-button:focus-visible,
+.source-share-button:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 2px;
 }
@@ -1644,7 +1648,7 @@ img.bb-photo-season {
 .sources-page .source-table td,
 .sources-page .source-table tr:hover td:first-child {
   display: block;
-  padding: 10px 14px;
+  padding: 0px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
   box-shadow: none;
@@ -1968,7 +1972,8 @@ img.bb-photo-season {
     grid-template-areas: "tabs tabs" "navigation navigation" "search share";
   }
 
-  .board-share-button {
+  .board-share-button,
+  .source-share-button {
     width: 44px;
     height: 44px;
   }
